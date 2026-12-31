@@ -1,0 +1,282 @@
+"""Orchestration for UN Comtrade acquisition and HS4 selection."""
+
+from __future__ import annotations
+
+import logging
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.orm import Session
+from sqlalchemy import select
+
+from config.settings import (
+    HS_SELECTION,
+    PARTNERS,
+    REPORTER,
+    SELECTION_YEARS,
+    TRADE_FLOWS,
+    YEARS,
+)
+from src.acquisition.comtrade import ComtradeClient
+from src.acquisition.models import AcquisitionLog, TradeData
+
+
+LOGGER = logging.getLogger(__name__)
+
+
+def aggregate_hs4(payload: dict[str, Any]) -> dict[str, float]:
+    """Aggregate H6 rows to HS4, using primaryValue when available."""
+    totals: dict[str, float] = defaultdict(float)
+    for row in payload.get("data", []):
+        code = str(row.get("cmdCode") or "")
+        if len(code) < 4 or code == "TOTAL":
+            continue
+        value = row.get("primaryValue")
+        if value is None:
+            continue
+        totals[code[:4]] += float(value)
+    return dict(totals)
+
+
+def select_common_hs4(
+    totals_by_partner_year: dict[tuple[str, int], dict[str, float]],
+    minimum: int = HS_SELECTION["minimum"],
+) -> list[str]:
+    """Select top HS4 codes available in every partner during 2020-2024."""
+    partners = {partner for partner, _ in totals_by_partner_year}
+    partner_codes = [
+        set().union(
+            *[
+                set(totals_by_partner_year[(partner, year)])
+                for year in SELECTION_YEARS
+                if (partner, year) in totals_by_partner_year
+            ]
+        )
+        for partner in partners
+    ]
+    all_codes = set.intersection(*partner_codes)
+    combined = defaultdict(float)
+    for (partner, year), totals in totals_by_partner_year.items():
+        for code, value in totals.items():
+            if code in all_codes:
+                combined[code] += value
+    selected = sorted(combined, key=combined.get, reverse=True)[:minimum]
+    if len(selected) < minimum:
+        raise RuntimeError(
+            f"Only {len(selected)} common HS4 codes were available; "
+            f"the configured minimum is {minimum}"
+        )
+    return selected
+
+
+class AcquisitionService:
+    """Coordinate discovery, acquisition, raw storage, and PostgreSQL upsert."""
+
+    def __init__(self, client: ComtradeClient, session: Session) -> None:
+        self.client = client
+        self.session = session
+
+    def discover_hs4(self) -> list[str]:
+        """Discover 30 common HS4 codes using 2020-2024 Indonesia export data."""
+        totals: dict[tuple[str, int], dict[str, float]] = {}
+        for partner_name, partner_code in PARTNERS.items():
+            for year in SELECTION_YEARS:
+                payload, status = self.client.fetch(
+                    REPORTER["code"], partner_code, year, TRADE_FLOWS["export"]
+                )
+                totals[(partner_name, year)] = aggregate_hs4(payload)
+                self._log(
+                    partner_code,
+                    year,
+                    TRADE_FLOWS["export"],
+                    "success" if payload.get("data") else "empty",
+                    status,
+                    len(payload.get("data", [])),
+                    hs_code=None,
+                )
+        return select_common_hs4(totals)
+
+    def acquire_hs4(self, hs_codes: list[str]) -> int:
+        """Acquire selected HS4 data for all configured partners, years, and flows."""
+        partner_codes = ",".join(PARTNERS.values())
+        inserted = 0
+        for hs_code in hs_codes:
+            for year in YEARS:
+                for flow_name, flow_code in TRADE_FLOWS.items():
+                    try:
+                        payload, status = self.client.fetch(
+                            REPORTER["code"],
+                            partner_codes,
+                            year,
+                            flow_code,
+                            hs_code,
+                        )
+                        rows = self._map_rows(payload, hs_code, flow_name)
+                        inserted += self._upsert(rows)
+                        self._log(
+                            partner_codes,
+                            year,
+                            flow_code,
+                            "success" if rows else "empty",
+                            status,
+                            len(rows),
+                            hs_code=hs_code,
+                        )
+                    except Exception as exc:
+                        LOGGER.exception("Acquisition failed for %s %s %s", hs_code, year, flow_name)
+                        self._log(
+                            partner_codes,
+                            year,
+                            flow_code,
+                            "failed",
+                            None,
+                            0,
+                            hs_code=hs_code,
+                            message=str(exc),
+                        )
+        self.session.commit()
+        return inserted
+
+    def retry_failed(self) -> int:
+        """Retry only requests recorded as failed in acquisition_log."""
+        failed = self.session.scalars(
+            select(AcquisitionLog).where(AcquisitionLog.status == "failed")
+        ).all()
+        inserted = 0
+        for item in failed:
+            try:
+                payload, status = self.client.fetch(
+                    item.reporter_code,
+                    item.partner_code,
+                    item.year,
+                    item.trade_flow,
+                    item.hs_code,
+                )
+                rows = self._map_rows(payload, item.hs_code, item.trade_flow)
+                inserted += self._upsert(rows)
+                self._log(
+                    item.partner_code,
+                    item.year,
+                    item.trade_flow,
+                    "success" if rows else "empty",
+                    status,
+                    len(rows),
+                    hs_code=item.hs_code,
+                )
+            except Exception as exc:
+                LOGGER.exception("Retry failed for %s", item.request_key)
+                self._log(
+                    item.partner_code,
+                    item.year,
+                    item.trade_flow,
+                    "failed",
+                    None,
+                    0,
+                    hs_code=item.hs_code,
+                    message=str(exc),
+                )
+        self.session.commit()
+        return inserted
+
+    def _map_rows(
+        self, payload: dict[str, Any], hs_code: str, flow_name: str
+    ) -> list[dict[str, Any]]:
+        retrieved_at = datetime.now(timezone.utc)
+        rows: list[dict[str, Any]] = []
+        partner_lookup = {code: name for name, code in PARTNERS.items()}
+        for row in payload.get("data", []):
+            code = str(row.get("cmdCode") or "")
+            if code[:4] != hs_code:
+                continue
+            if row.get("partner2Code", 0) not in (0, "0"):
+                continue
+            if str(row.get("customsCode", "C00")) != "C00":
+                continue
+            if int(row.get("motCode", 0) or 0) != 0:
+                continue
+            value = row.get("primaryValue")
+            if value is None:
+                continue
+            partner_code = str(row.get("partnerCode"))
+            rows.append(
+                {
+                    "reporter": REPORTER["name"],
+                    "partner": partner_lookup.get(partner_code, partner_code),
+                    "hs_code": hs_code,
+                    "product": row.get("cmdDesc") or hs_code,
+                    "year": int(row.get("refYear") or row.get("period")),
+                    "trade_flow": flow_name,
+                    "trade_value": float(value),
+                    "source": "UN Comtrade Public API",
+                    "retrieved_at": retrieved_at,
+                    "reporter_code": str(row.get("reporterCode")),
+                    "partner_code": partner_code,
+                }
+            )
+        return rows
+
+    def _upsert(self, rows: list[dict[str, Any]]) -> int:
+        if not rows:
+            return 0
+        statement = insert(TradeData).values(rows)
+        statement = statement.on_conflict_do_update(
+            index_elements=[
+                "reporter",
+                "partner",
+                "hs_code",
+                "year",
+                "trade_flow",
+                "source",
+            ],
+            set_={
+                "product": statement.excluded.product,
+                "trade_value": statement.excluded.trade_value,
+                "retrieved_at": statement.excluded.retrieved_at,
+                "reporter_code": statement.excluded.reporter_code,
+                "partner_code": statement.excluded.partner_code,
+            },
+        )
+        self.session.execute(statement)
+        return len(rows)
+
+    def _log(
+        self,
+        partner_code: str,
+        year: int,
+        flow_code: str,
+        status: str,
+        http_status: int | None,
+        record_count: int,
+        hs_code: str | None,
+        message: str | None = None,
+    ) -> None:
+        LOGGER.log(
+            logging.ERROR if status == "failed" else logging.INFO,
+            "%s reporter=%s partner=%s hs=%s year=%s flow=%s records=%s",
+            status,
+            REPORTER["code"],
+            partner_code,
+            hs_code,
+            year,
+            flow_code,
+            record_count,
+        )
+        self.session.add(
+            AcquisitionLog(
+                request_key=f"{REPORTER['code']}|{partner_code}|{hs_code or 'DISCOVERY'}|{year}|{flow_code}",
+                reporter_code=REPORTER["code"],
+                partner_code=partner_code,
+                hs_code=hs_code,
+                year=year,
+                trade_flow=flow_code,
+                status=status,
+                http_status=http_status,
+                record_count=record_count,
+                message=message,
+                retrieved_at=datetime.now(timezone.utc),
+            )
+        )
+        self.session.commit()
