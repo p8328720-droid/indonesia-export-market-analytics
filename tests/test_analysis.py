@@ -2,6 +2,7 @@
 
 import pandas as pd
 
+from config.settings import SMALL_VALUE_THRESHOLD_USD
 from src.analysis.potential import calculate_potential
 
 
@@ -25,3 +26,24 @@ def test_potential_score_is_calculated_without_missing_as_zero() -> None:
     assert len(result) == 1
     assert result.iloc[0]["data_points"] == 3
     assert pd.notna(result.iloc[0]["potential_score"])
+
+
+def test_hs_code_is_preserved_as_text_and_small_values_are_floored() -> None:
+    panel = pd.DataFrame(
+        [
+            {
+                "partner": "China",
+                "hs_code": "0901",
+                "product": "Coffee",
+                "year": year,
+                "trade_flow": "export",
+                "trade_value": value,
+            }
+            for year, value in [(2020, 100), (2021, 110)]
+        ]
+    )
+
+    result = calculate_potential(panel)
+
+    assert result.iloc[0]["hs_code"] == "0901"
+    assert result.iloc[0]["latest_value_for_score"] == SMALL_VALUE_THRESHOLD_USD

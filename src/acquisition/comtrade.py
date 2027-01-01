@@ -14,7 +14,7 @@ from config.settings import API, COMTRADE_API_KEY, RAW_DATA_DIR
 
 
 class ComtradeClient:
-    """Small HTTP client for UN Comtrade's public preview API."""
+    """Small HTTP client for UN Comtrade's authenticated data API."""
 
     def __init__(
         self,
@@ -24,6 +24,10 @@ class ComtradeClient:
         max_retries: int = API["max_retries"],
         backoff_seconds: float = API["backoff_seconds"],
     ) -> None:
+        if not COMTRADE_API_KEY:
+            raise RuntimeError(
+                "COMTRADE_API_KEY is required for UN Comtrade data/v1"
+            )
         self.session = session or requests.Session()
         self.base_url = base_url.rstrip("/")
         self.timeout_seconds = timeout_seconds
@@ -59,7 +63,7 @@ class ComtradeClient:
         for attempt in range(self.max_retries):
             try:
                 response = self.session.get(
-                    f"{self.base_url}/preview/C/A/HS",
+                    f"{self.base_url}/get/C/A/HS",
                     params=params,
                     headers=headers,
                     timeout=self.timeout_seconds,

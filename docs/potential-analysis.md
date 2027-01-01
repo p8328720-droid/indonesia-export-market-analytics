@@ -19,8 +19,9 @@ Untuk kombinasi produk-negara:
 
 Nilai dan CAGR yang mengandung outlier dibatasi pada persentil 1 dan 99.
 CAGR missing diisi nol hanya untuk keperluan skor; nilai asli tetap dipertahankan
-dan ditandai sebagai tidak tersedia. Nilai aktual di bawah USD 1 juta
-dibatasi pada ambang tersebut saat skor untuk mengurangi dominasi basis kecil.
+dan ditandai sebagai tidak tersedia. Nilai aktual di bawah USD 1 juta dinaikkan ke ambang tersebut saat skor
+agar basis kecil tidak diberi penalti yang berlebihan oleh skala nilai
+ekspor.
 Empat indikator kemudian dinormalisasi min-max:
 
 - Nilai ekspor terakhir: 35%
@@ -44,11 +45,18 @@ nilai kecil.
 
 ## Lima rekomendasi teratas
 
-1. India - HS 2701
-2. China - HS 2701
-3. India - HS 1511
-4. Japan - HS 2701
-5. China - HS 1511
+1. India - HS 2701 (skor 72.31)
+2. China - HS 2701 (skor 67.33)
+3. India - HS 1511 (skor 61.35)
+4. Japan - HS 2701 (skor 58.72)
+5. China - HS 1511 (skor 58.48)
+
+Lima rekomendasi berikutnya adalah China - HS 1605 (58.25), China - HS
+0901 (54.13), Japan - HS 1404 (51.91), South Korea - HS 2701 (51.59), dan
+China - HS 1513 (49.85).
+
+Status rekomendasi yang memiliki kelengkapan 100% adalah `data lengkap`;
+status sementara dipakai jika kelengkapan kurang dari 100%.
 
 Ini bukan bukti bahwa 30 HS4 telah dianalisis. Cakupan aktual harus ditambah
 sebelum rekomendasi dipakai untuk keputusan investasi.

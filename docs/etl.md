@@ -5,7 +5,8 @@
 Tahap ETL:
 
 1. Membaca tabel `trade_data`.
-2. Memastikan HS4 terdiri dari empat digit.
+2. Memastikan HS4 terdiri dari empat digit dan dibaca sebagai teks,
+   sehingga kode seperti `0901` tidak berubah menjadi `901`.
 3. Mengubah aliran menjadi `export` atau `import`.
 4. Mengubah nilai ke numerik dan waktu ke UTC.
 5. Menolak tipe, tahun, aliran, waktu, atau nilai yang tidak valid.
@@ -26,8 +27,9 @@ False untuk semua partner karena akuisisi baru menghasilkan 10 HS4.
 ## Kualitas saat ini
 
 Hasil terbaru menyimpan 477 baris valid dari raw acquisition, 1.800 baris
-panel, dan 1.323 baris missing. Tidak ada baris negatif atau duplikat yang
-berhasil lolos dari ETL pada snapshot ini.
+panel, dan 1.323 baris missing. Dari 30 HS4 yang diharapkan, hanya 10 HS4
+yang tersedia. Tidak ada baris negatif atau duplikat yang lolos dari ETL
+pada snapshot ini.
 
 ## Pembatasan analisis potensi
 

@@ -23,7 +23,7 @@ kemudian distandardkan dengan `StandardScaler`.
 
 Dilakukan evaluasi k=2 sampai k=6. Silhouette tertinggi dipakai sebagai
 pemilihan utama, sementara inertia ditampilkan sebagai elbow diagnostic.
-Pada snapshot saat ini, k=2 memiliki silhouette tertinggi (0.460151).
+Pada snapshot terbaru, k=2 memiliki silhouette tertinggi (0.460151).
 
 Parameter final:
 
@@ -35,7 +35,8 @@ Parameter final:
 ## Evaluasi dan stabilitas
 
 Model dievaluasi dengan inertia, silhouette score, dan Adjusted Rand Index
-(ARI) antar seed. Pada snapshot ini ARI = 1.000 untuk ketiga seed, sehingga
+(ARI) antar seed. Pada snapshot terbaru, inertia = 128.901869, silhouette = 0.460151,
+dan ARI = 1.000 untuk ketiga seed, sehingga
 label antar seed konsisten.
 
 ## Interpretasi

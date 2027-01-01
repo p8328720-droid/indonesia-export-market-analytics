@@ -1,0 +1,478 @@
+reporter,partner,hs_code,product,year,trade_flow,trade_value,source,retrieved_at,reporter_code,partner_code
+Indonesia,Japan,2701,Coal,2020,export,1695685660.73,UN Comtrade Public API,2026-12-31 07:30:14.017335+00:00,360,392
+Indonesia,South Korea,2701,Coal,2020,export,1042045166.19,UN Comtrade Public API,2026-12-31 07:30:14.017335+00:00,360,410
+Indonesia,India,2701,Coal,2020,export,3391152814.37,UN Comtrade Public API,2026-12-31 07:30:14.017335+00:00,360,699
+Indonesia,United States,2701,Coal,2020,export,36666161.24,UN Comtrade Public API,2026-12-31 07:30:14.017335+00:00,360,842
+Indonesia,China,2701,Coal,2020,export,2652686704.68,UN Comtrade Public API,2026-12-31 07:30:14.017335+00:00,360,156
+Indonesia,United States,2701,Coal,2020,import,4755248.0,UN Comtrade Public API,2026-12-31 07:30:16.429016+00:00,360,842
+Indonesia,China,2701,Coal,2020,import,102469050.0,UN Comtrade Public API,2026-12-31 07:30:16.429016+00:00,360,156
+Indonesia,Japan,2701,Coal,2020,import,601868.0,UN Comtrade Public API,2026-12-31 07:30:16.429016+00:00,360,392
+Indonesia,South Korea,2701,Coal,2020,import,54.0,UN Comtrade Public API,2026-12-31 07:30:16.429016+00:00,360,410
+Indonesia,India,2701,Coal,2020,import,10716.0,UN Comtrade Public API,2026-12-31 07:30:16.429016+00:00,360,699
+Indonesia,Japan,2701,Coal,2021,export,2540805428.08,UN Comtrade Public API,2026-12-31 07:30:53.325012+00:00,360,392
+Indonesia,China,2701,Coal,2021,export,9143080645.334,UN Comtrade Public API,2026-12-31 07:30:53.325012+00:00,360,156
+Indonesia,United States,2701,Coal,2021,export,30824832.6,UN Comtrade Public API,2026-12-31 07:30:53.325012+00:00,360,842
+Indonesia,India,2701,Coal,2021,export,4078362434.188,UN Comtrade Public API,2026-12-31 07:30:53.325012+00:00,360,699
+Indonesia,South Korea,2701,Coal,2021,export,1422743815.75,UN Comtrade Public API,2026-12-31 07:30:53.325012+00:00,360,410
+Indonesia,Japan,2701,Coal,2021,import,1018813.0,UN Comtrade Public API,2026-12-31 07:30:59.804983+00:00,360,392
+Indonesia,China,2701,Coal,2021,import,284303236.0,UN Comtrade Public API,2026-12-31 07:30:59.804983+00:00,360,156
+Indonesia,United States,2701,Coal,2021,import,57580.0,UN Comtrade Public API,2026-12-31 07:30:59.804983+00:00,360,842
+Indonesia,India,2701,Coal,2021,import,56372.0,UN Comtrade Public API,2026-12-31 07:30:59.804983+00:00,360,699
+Indonesia,South Korea,2701,Coal,2021,import,33165.0,UN Comtrade Public API,2026-12-31 07:30:59.804983+00:00,360,410
+Indonesia,Japan,2701,Coal,2022,export,7174673251.39,UN Comtrade Public API,2026-12-31 07:31:03.228670+00:00,360,392
+Indonesia,China,2701,Coal,2022,export,7795191595.07,UN Comtrade Public API,2026-12-31 07:31:03.228670+00:00,360,156
+Indonesia,United States,2701,Coal,2022,export,11251800.0,UN Comtrade Public API,2026-12-31 07:31:03.228670+00:00,360,842
+Indonesia,India,2701,Coal,2022,export,10594914673.537,UN Comtrade Public API,2026-12-31 07:31:03.228670+00:00,360,699
+Indonesia,South Korea,2701,Coal,2022,export,2847230582.6,UN Comtrade Public API,2026-12-31 07:31:03.228670+00:00,360,410
+Indonesia,China,2701,Coal,2022,import,760826714.0,UN Comtrade Public API,2026-12-31 07:31:05.779175+00:00,360,156
+Indonesia,United States,2701,Coal,2022,import,90713441.0,UN Comtrade Public API,2026-12-31 07:31:05.779175+00:00,360,842
+Indonesia,India,2701,Coal,2022,import,80.0,UN Comtrade Public API,2026-12-31 07:31:05.779175+00:00,360,699
+Indonesia,South Korea,2701,Coal,2022,import,29185.0,UN Comtrade Public API,2026-12-31 07:31:05.779175+00:00,360,410
+Indonesia,Japan,2701,Coal,2022,import,1151325.0,UN Comtrade Public API,2026-12-31 07:31:05.779175+00:00,360,392
+Indonesia,Japan,2701,Coal,2023,export,4761944202.61,UN Comtrade Public API,2026-12-31 07:31:09.968637+00:00,360,392
+Indonesia,India,2701,Coal,2023,export,7256243149.2,UN Comtrade Public API,2026-12-31 07:31:09.968637+00:00,360,699
+Indonesia,South Korea,2701,Coal,2023,export,2235567677.05,UN Comtrade Public API,2026-12-31 07:31:09.968637+00:00,360,410
+Indonesia,China,2701,Coal,2023,export,6975194909.23,UN Comtrade Public API,2026-12-31 07:31:09.968637+00:00,360,156
+Indonesia,South Korea,2701,Coal,2023,import,8000.0,UN Comtrade Public API,2026-12-31 07:31:15.357835+00:00,360,410
+Indonesia,China,2701,Coal,2023,import,605610143.0,UN Comtrade Public API,2026-12-31 07:31:15.357835+00:00,360,156
+Indonesia,United States,2701,Coal,2023,import,119844968.0,UN Comtrade Public API,2026-12-31 07:31:15.357835+00:00,360,842
+Indonesia,India,2701,Coal,2023,import,194028.0,UN Comtrade Public API,2026-12-31 07:31:15.357835+00:00,360,699
+Indonesia,Japan,2701,Coal,2023,import,1304456.0,UN Comtrade Public API,2026-12-31 07:31:15.357835+00:00,360,392
+Indonesia,China,2701,Coal,2024,export,6553671614.11,UN Comtrade Public API,2026-12-31 07:31:27.169245+00:00,360,156
+Indonesia,India,2701,Coal,2024,export,6245754490.11,UN Comtrade Public API,2026-12-31 07:31:27.169245+00:00,360,699
+Indonesia,South Korea,2701,Coal,2024,export,2099595142.86,UN Comtrade Public API,2026-12-31 07:31:27.169245+00:00,360,410
+Indonesia,Japan,2701,Coal,2024,export,3872823032.92,UN Comtrade Public API,2026-12-31 07:31:27.169245+00:00,360,392
+Indonesia,China,2701,Coal,2024,import,411057233.0,UN Comtrade Public API,2026-12-31 07:31:32.459919+00:00,360,156
+Indonesia,Japan,2701,Coal,2024,import,939482.0,UN Comtrade Public API,2026-12-31 07:31:32.459919+00:00,360,392
+Indonesia,South Korea,2701,Coal,2024,import,146.0,UN Comtrade Public API,2026-12-31 07:31:32.459919+00:00,360,410
+Indonesia,India,2701,Coal,2024,import,86612.0,UN Comtrade Public API,2026-12-31 07:31:32.459919+00:00,360,699
+Indonesia,United States,2701,Coal,2024,import,425032736.0,UN Comtrade Public API,2026-12-31 07:31:32.459919+00:00,360,842
+Indonesia,China,2701,Coal,2025,export,4571672677.948,UN Comtrade Public API,2026-12-31 07:31:41.185845+00:00,360,156
+Indonesia,Japan,2701,Coal,2025,export,2855949247.01,UN Comtrade Public API,2026-12-31 07:31:41.185845+00:00,360,392
+Indonesia,South Korea,2701,Coal,2025,export,1845330626.303,UN Comtrade Public API,2026-12-31 07:31:41.185845+00:00,360,410
+Indonesia,India,2701,Coal,2025,export,4980114154.78,UN Comtrade Public API,2026-12-31 07:31:41.185845+00:00,360,699
+Indonesia,China,2701,Coal,2025,import,336434757.428,UN Comtrade Public API,2026-12-31 07:31:46.965667+00:00,360,156
+Indonesia,Japan,2701,Coal,2025,import,777255.919,UN Comtrade Public API,2026-12-31 07:31:46.965667+00:00,360,392
+Indonesia,India,2701,Coal,2025,import,288441.62,UN Comtrade Public API,2026-12-31 07:31:46.965667+00:00,360,699
+Indonesia,United States,2701,Coal,2025,import,537737195.977,UN Comtrade Public API,2026-12-31 07:31:46.965667+00:00,360,842
+Indonesia,China,1511,Palm oil and fractions,2020,export,2492118654.618,UN Comtrade Public API,2026-12-31 07:31:50.520101+00:00,360,156
+Indonesia,Japan,1511,Palm oil and fractions,2020,export,203010620.314,UN Comtrade Public API,2026-12-31 07:31:50.520101+00:00,360,392
+Indonesia,South Korea,1511,Palm oil and fractions,2020,export,156732149.602,UN Comtrade Public API,2026-12-31 07:31:50.520101+00:00,360,410
+Indonesia,India,1511,Palm oil and fractions,2020,export,2985377318.447,UN Comtrade Public API,2026-12-31 07:31:50.520101+00:00,360,699
+Indonesia,United States,1511,Palm oil and fractions,2020,export,609003096.97,UN Comtrade Public API,2026-12-31 07:31:50.520101+00:00,360,842
+Indonesia,China,1511,Palm oil and fractions,2020,import,15510.0,UN Comtrade Public API,2026-12-31 07:31:55.346099+00:00,360,156
+Indonesia,Japan,1511,Palm oil and fractions,2020,import,149.0,UN Comtrade Public API,2026-12-31 07:31:55.346099+00:00,360,392
+Indonesia,South Korea,1511,Palm oil and fractions,2020,import,120.0,UN Comtrade Public API,2026-12-31 07:31:55.346099+00:00,360,410
+Indonesia,India,1511,Palm oil and fractions,2020,import,117.0,UN Comtrade Public API,2026-12-31 07:31:55.346099+00:00,360,699
+Indonesia,United States,1511,Palm oil and fractions,2020,import,2490.0,UN Comtrade Public API,2026-12-31 07:31:55.346099+00:00,360,842
+Indonesia,China,1511,Palm oil and fractions,2021,export,4250720388.999,UN Comtrade Public API,2026-12-31 07:32:00.061459+00:00,360,156
+Indonesia,Japan,1511,Palm oil and fractions,2021,export,226064272.538,UN Comtrade Public API,2026-12-31 07:32:00.061459+00:00,360,392
+Indonesia,South Korea,1511,Palm oil and fractions,2021,export,347181108.225,UN Comtrade Public API,2026-12-31 07:32:00.061459+00:00,360,410
+Indonesia,India,1511,Palm oil and fractions,2021,export,3335978062.096,UN Comtrade Public API,2026-12-31 07:32:00.061459+00:00,360,699
+Indonesia,United States,1511,Palm oil and fractions,2021,export,1468259705.364,UN Comtrade Public API,2026-12-31 07:32:00.061459+00:00,360,842
+Indonesia,China,1511,Palm oil and fractions,2021,import,105163.0,UN Comtrade Public API,2026-12-31 07:32:07.236210+00:00,360,156
+Indonesia,Japan,1511,Palm oil and fractions,2021,import,143.0,UN Comtrade Public API,2026-12-31 07:32:07.236210+00:00,360,392
+Indonesia,India,1511,Palm oil and fractions,2021,import,14.0,UN Comtrade Public API,2026-12-31 07:32:07.236210+00:00,360,699
+Indonesia,United States,1511,Palm oil and fractions,2021,import,20427.0,UN Comtrade Public API,2026-12-31 07:32:07.236210+00:00,360,842
+Indonesia,China,1511,Palm oil and fractions,2022,export,3561805539.151,UN Comtrade Public API,2026-12-31 07:32:08.840526+00:00,360,156
+Indonesia,Japan,1511,Palm oil and fractions,2022,export,155464375.92,UN Comtrade Public API,2026-12-31 07:32:08.840526+00:00,360,392
+Indonesia,South Korea,1511,Palm oil and fractions,2022,export,324887511.275,UN Comtrade Public API,2026-12-31 07:32:08.840526+00:00,360,410
+Indonesia,India,1511,Palm oil and fractions,2022,export,5320584289.135,UN Comtrade Public API,2026-12-31 07:32:08.840526+00:00,360,699
+Indonesia,United States,1511,Palm oil and fractions,2022,export,1757429047.253,UN Comtrade Public API,2026-12-31 07:32:08.840526+00:00,360,842
+Indonesia,China,1511,Palm oil and fractions,2022,import,589774.0,UN Comtrade Public API,2026-12-31 07:32:14.061202+00:00,360,156
+Indonesia,India,1511,Palm oil and fractions,2022,import,82.0,UN Comtrade Public API,2026-12-31 07:32:14.061202+00:00,360,699
+Indonesia,United States,1511,Palm oil and fractions,2022,import,60536.0,UN Comtrade Public API,2026-12-31 07:32:14.061202+00:00,360,842
+Indonesia,Japan,1511,Palm oil and fractions,2023,export,84906342.48,UN Comtrade Public API,2026-12-31 07:32:20.819900+00:00,360,392
+Indonesia,United States,1511,Palm oil and fractions,2023,export,1518747114.102,UN Comtrade Public API,2026-12-31 07:32:20.819900+00:00,360,842
+Indonesia,India,1511,Palm oil and fractions,2023,export,4516047754.901,UN Comtrade Public API,2026-12-31 07:32:20.819900+00:00,360,699
+Indonesia,South Korea,1511,Palm oil and fractions,2023,export,241703965.901,UN Comtrade Public API,2026-12-31 07:32:20.819900+00:00,360,410
+Indonesia,China,1511,Palm oil and fractions,2023,export,3607866293.713,UN Comtrade Public API,2026-12-31 07:32:20.819900+00:00,360,156
+Indonesia,United States,1511,Palm oil and fractions,2023,import,28224.0,UN Comtrade Public API,2026-12-31 07:32:31.546219+00:00,360,842
+Indonesia,India,1511,Palm oil and fractions,2023,import,128.0,UN Comtrade Public API,2026-12-31 07:32:31.546219+00:00,360,699
+Indonesia,South Korea,1511,Palm oil and fractions,2023,import,3631.0,UN Comtrade Public API,2026-12-31 07:32:31.546219+00:00,360,410
+Indonesia,Japan,1511,Palm oil and fractions,2023,import,26.0,UN Comtrade Public API,2026-12-31 07:32:31.546219+00:00,360,392
+Indonesia,China,1511,Palm oil and fractions,2023,import,40526.0,UN Comtrade Public API,2026-12-31 07:32:31.546219+00:00,360,156
+Indonesia,China,1511,Palm oil and fractions,2024,export,2131240528.974,UN Comtrade Public API,2026-12-31 07:32:33.953010+00:00,360,156
+Indonesia,United States,1511,Palm oil and fractions,2024,export,1299432937.672,UN Comtrade Public API,2026-12-31 07:32:33.953010+00:00,360,842
+Indonesia,India,1511,Palm oil and fractions,2024,export,3907445935.283,UN Comtrade Public API,2026-12-31 07:32:33.953010+00:00,360,699
+Indonesia,South Korea,1511,Palm oil and fractions,2024,export,199307101.79,UN Comtrade Public API,2026-12-31 07:32:33.953010+00:00,360,410
+Indonesia,Japan,1511,Palm oil and fractions,2024,export,79322705.79,UN Comtrade Public API,2026-12-31 07:32:33.953010+00:00,360,392
+Indonesia,United States,1511,Palm oil and fractions,2024,import,38026.0,UN Comtrade Public API,2026-12-31 07:32:40.388411+00:00,360,842
+Indonesia,India,1511,Palm oil and fractions,2024,import,1303.0,UN Comtrade Public API,2026-12-31 07:32:40.388411+00:00,360,699
+Indonesia,South Korea,1511,Palm oil and fractions,2024,import,1177.0,UN Comtrade Public API,2026-12-31 07:32:40.388411+00:00,360,410
+Indonesia,China,1511,Palm oil and fractions,2024,import,10976.0,UN Comtrade Public API,2026-12-31 07:32:40.388411+00:00,360,156
+Indonesia,United States,1511,Palm oil and fractions,2025,export,1295842205.357,UN Comtrade Public API,2026-12-31 07:32:44.686595+00:00,360,842
+Indonesia,India,1511,Palm oil and fractions,2025,export,3442734407.843,UN Comtrade Public API,2026-12-31 07:32:44.686595+00:00,360,699
+Indonesia,South Korea,1511,Palm oil and fractions,2025,export,235370841.226,UN Comtrade Public API,2026-12-31 07:32:44.686595+00:00,360,410
+Indonesia,Japan,1511,Palm oil and fractions,2025,export,83745271.23,UN Comtrade Public API,2026-12-31 07:32:44.686595+00:00,360,392
+Indonesia,China,1511,Palm oil and fractions,2025,export,2564358927.722,UN Comtrade Public API,2026-12-31 07:32:44.686595+00:00,360,156
+Indonesia,Japan,1511,Palm oil and fractions,2025,import,115.0,UN Comtrade Public API,2026-12-31 07:32:46.677817+00:00,360,392
+Indonesia,China,1511,Palm oil and fractions,2025,import,12401.466,UN Comtrade Public API,2026-12-31 07:32:46.677817+00:00,360,156
+Indonesia,India,1511,Palm oil and fractions,2025,import,306.0,UN Comtrade Public API,2026-12-31 07:32:46.677817+00:00,360,699
+Indonesia,United States,1511,Palm oil and fractions,2025,import,28400.76,UN Comtrade Public API,2026-12-31 07:32:46.677817+00:00,360,842
+Indonesia,South Korea,1511,Palm oil and fractions,2025,import,71.0,UN Comtrade Public API,2026-12-31 07:32:46.677817+00:00,360,410
+Indonesia,Japan,0306,Crustaceans,2020,export,258636605.747,UN Comtrade Public API,2026-12-31 07:32:49.679251+00:00,360,392
+Indonesia,South Korea,0306,Crustaceans,2020,export,6308414.464,UN Comtrade Public API,2026-12-31 07:32:49.679251+00:00,360,410
+Indonesia,India,0306,Crustaceans,2020,export,2552.315,UN Comtrade Public API,2026-12-31 07:32:49.679251+00:00,360,699
+Indonesia,United States,0306,Crustaceans,2020,export,1034256143.299,UN Comtrade Public API,2026-12-31 07:32:49.679251+00:00,360,842
+Indonesia,China,0306,Crustaceans,2020,export,109501532.752,UN Comtrade Public API,2026-12-31 07:32:49.679251+00:00,360,156
+Indonesia,Japan,0306,Crustaceans,2020,import,1992215.0,UN Comtrade Public API,2026-12-31 07:32:54.031040+00:00,360,392
+Indonesia,South Korea,0306,Crustaceans,2020,import,954255.0,UN Comtrade Public API,2026-12-31 07:32:54.031040+00:00,360,410
+Indonesia,India,0306,Crustaceans,2020,import,173.0,UN Comtrade Public API,2026-12-31 07:32:54.031040+00:00,360,699
+Indonesia,United States,0306,Crustaceans,2020,import,26219325.0,UN Comtrade Public API,2026-12-31 07:32:54.031040+00:00,360,842
+Indonesia,China,0306,Crustaceans,2020,import,7362686.0,UN Comtrade Public API,2026-12-31 07:32:54.031040+00:00,360,156
+Indonesia,South Korea,0306,Crustaceans,2021,export,10994557.547,UN Comtrade Public API,2026-12-31 07:33:01.639684+00:00,360,410
+Indonesia,China,0306,Crustaceans,2021,export,118557049.267,UN Comtrade Public API,2026-12-31 07:33:01.639684+00:00,360,156
+Indonesia,Japan,0306,Crustaceans,2021,export,278849230.761,UN Comtrade Public API,2026-12-31 07:33:01.639684+00:00,360,392
+Indonesia,India,0306,Crustaceans,2021,export,85562.329,UN Comtrade Public API,2026-12-31 07:33:01.639684+00:00,360,699
+Indonesia,United States,0306,Crustaceans,2021,export,1133753328.554,UN Comtrade Public API,2026-12-31 07:33:01.639684+00:00,360,842
+Indonesia,United States,0306,Crustaceans,2021,import,18839076.0,UN Comtrade Public API,2026-12-31 07:33:06.517908+00:00,360,842
+Indonesia,Japan,0306,Crustaceans,2021,import,1728481.0,UN Comtrade Public API,2026-12-31 07:33:06.517908+00:00,360,392
+Indonesia,South Korea,0306,Crustaceans,2021,import,539114.0,UN Comtrade Public API,2026-12-31 07:33:06.517908+00:00,360,410
+Indonesia,China,0306,Crustaceans,2021,import,6556659.0,UN Comtrade Public API,2026-12-31 07:33:06.517908+00:00,360,156
+Indonesia,United States,0306,Crustaceans,2022,export,945414190.039,UN Comtrade Public API,2026-12-31 07:33:09.598494+00:00,360,842
+Indonesia,India,0306,Crustaceans,2022,export,98899.279,UN Comtrade Public API,2026-12-31 07:33:09.598494+00:00,360,699
+Indonesia,China,0306,Crustaceans,2022,export,178065327.552,UN Comtrade Public API,2026-12-31 07:33:09.598494+00:00,360,156
+Indonesia,Japan,0306,Crustaceans,2022,export,305450322.864,UN Comtrade Public API,2026-12-31 07:33:09.598494+00:00,360,392
+Indonesia,South Korea,0306,Crustaceans,2022,export,9427293.303,UN Comtrade Public API,2026-12-31 07:33:09.598494+00:00,360,410
+Indonesia,Japan,0306,Crustaceans,2022,import,3405969.0,UN Comtrade Public API,2026-12-31 07:33:14.568925+00:00,360,392
+Indonesia,China,0306,Crustaceans,2022,import,8207966.0,UN Comtrade Public API,2026-12-31 07:33:14.568925+00:00,360,156
+Indonesia,South Korea,0306,Crustaceans,2022,import,1096065.0,UN Comtrade Public API,2026-12-31 07:33:14.568925+00:00,360,410
+Indonesia,United States,0306,Crustaceans,2022,import,18107312.0,UN Comtrade Public API,2026-12-31 07:33:14.568925+00:00,360,842
+Indonesia,United States,0306,Crustaceans,2023,export,685191487.05,UN Comtrade Public API,2026-12-31 07:33:17.881591+00:00,360,842
+Indonesia,India,0306,Crustaceans,2023,export,87253.735,UN Comtrade Public API,2026-12-31 07:33:17.881591+00:00,360,699
+Indonesia,China,0306,Crustaceans,2023,export,166525240.252,UN Comtrade Public API,2026-12-31 07:33:17.881591+00:00,360,156
+Indonesia,Japan,0306,Crustaceans,2023,export,248230741.025,UN Comtrade Public API,2026-12-31 07:33:17.881591+00:00,360,392
+Indonesia,South Korea,0306,Crustaceans,2023,export,9232751.326,UN Comtrade Public API,2026-12-31 07:33:17.881591+00:00,360,410
+Indonesia,South Korea,0306,Crustaceans,2023,import,2391536.0,UN Comtrade Public API,2026-12-31 07:33:21.139931+00:00,360,410
+Indonesia,Japan,0306,Crustaceans,2023,import,2064164.0,UN Comtrade Public API,2026-12-31 07:33:21.139931+00:00,360,392
+Indonesia,China,0306,Crustaceans,2023,import,4775093.0,UN Comtrade Public API,2026-12-31 07:33:21.139931+00:00,360,156
+Indonesia,United States,0306,Crustaceans,2023,import,8447458.0,UN Comtrade Public API,2026-12-31 07:33:21.139931+00:00,360,842
+Indonesia,Japan,0306,Crustaceans,2024,export,228945470.455,UN Comtrade Public API,2026-12-31 07:33:24.321339+00:00,360,392
+Indonesia,China,0306,Crustaceans,2024,export,213966090.425,UN Comtrade Public API,2026-12-31 07:33:24.321339+00:00,360,156
+Indonesia,United States,0306,Crustaceans,2024,export,684984525.486,UN Comtrade Public API,2026-12-31 07:33:24.321339+00:00,360,842
+Indonesia,India,0306,Crustaceans,2024,export,205275.697,UN Comtrade Public API,2026-12-31 07:33:24.321339+00:00,360,699
+Indonesia,South Korea,0306,Crustaceans,2024,export,10105228.87,UN Comtrade Public API,2026-12-31 07:33:24.321339+00:00,360,410
+Indonesia,South Korea,0306,Crustaceans,2024,import,585240.0,UN Comtrade Public API,2026-12-31 07:33:28.230296+00:00,360,410
+Indonesia,China,0306,Crustaceans,2024,import,2145380.0,UN Comtrade Public API,2026-12-31 07:33:28.230296+00:00,360,156
+Indonesia,United States,0306,Crustaceans,2024,import,7669988.0,UN Comtrade Public API,2026-12-31 07:33:28.230296+00:00,360,842
+Indonesia,Japan,0306,Crustaceans,2024,import,2123728.0,UN Comtrade Public API,2026-12-31 07:33:28.230296+00:00,360,392
+Indonesia,Japan,0306,Crustaceans,2025,export,237510722.33,UN Comtrade Public API,2026-12-31 07:33:33.222464+00:00,360,392
+Indonesia,China,0306,Crustaceans,2025,export,207247884.888,UN Comtrade Public API,2026-12-31 07:33:33.222464+00:00,360,156
+Indonesia,South Korea,0306,Crustaceans,2025,export,13774453.78,UN Comtrade Public API,2026-12-31 07:33:33.222464+00:00,360,410
+Indonesia,India,0306,Crustaceans,2025,export,1421.8,UN Comtrade Public API,2026-12-31 07:33:33.222464+00:00,360,699
+Indonesia,United States,0306,Crustaceans,2025,export,746467943.476,UN Comtrade Public API,2026-12-31 07:33:33.222464+00:00,360,842
+Indonesia,United States,0306,Crustaceans,2025,import,14778717.34,UN Comtrade Public API,2026-12-31 07:33:39.740430+00:00,360,842
+Indonesia,China,0306,Crustaceans,2025,import,5057245.489,UN Comtrade Public API,2026-12-31 07:33:39.740430+00:00,360,156
+Indonesia,Japan,0306,Crustaceans,2025,import,2388278.205,UN Comtrade Public API,2026-12-31 07:33:39.740430+00:00,360,392
+Indonesia,South Korea,0306,Crustaceans,2025,import,1291607.512,UN Comtrade Public API,2026-12-31 07:33:39.740430+00:00,360,410
+Indonesia,South Korea,1605,"Prepared or preserved crustaceans, molluscs",2020,export,5959464.06,UN Comtrade Public API,2026-12-31 07:33:43.933952+00:00,360,410
+Indonesia,China,1605,"Prepared or preserved crustaceans, molluscs",2020,export,1003313.37,UN Comtrade Public API,2026-12-31 07:33:43.933952+00:00,360,156
+Indonesia,United States,1605,"Prepared or preserved crustaceans, molluscs",2020,export,715758308.33,UN Comtrade Public API,2026-12-31 07:33:43.933952+00:00,360,842
+Indonesia,Japan,1605,"Prepared or preserved crustaceans, molluscs",2020,export,96957936.231,UN Comtrade Public API,2026-12-31 07:33:43.933952+00:00,360,392
+Indonesia,United States,1605,"Prepared or preserved crustaceans, molluscs",2020,import,179990.0,UN Comtrade Public API,2026-12-31 07:33:46.898146+00:00,360,842
+Indonesia,China,1605,"Prepared or preserved crustaceans, molluscs",2020,import,670130.0,UN Comtrade Public API,2026-12-31 07:33:46.898146+00:00,360,156
+Indonesia,Japan,1605,"Prepared or preserved crustaceans, molluscs",2020,import,415862.0,UN Comtrade Public API,2026-12-31 07:33:46.898146+00:00,360,392
+Indonesia,South Korea,1605,"Prepared or preserved crustaceans, molluscs",2020,import,78996.0,UN Comtrade Public API,2026-12-31 07:33:46.898146+00:00,360,410
+Indonesia,India,1605,"Prepared or preserved crustaceans, molluscs",2020,import,357147.0,UN Comtrade Public API,2026-12-31 07:33:46.898146+00:00,360,699
+Indonesia,China,1605,"Prepared or preserved crustaceans, molluscs",2021,export,4401314.354,UN Comtrade Public API,2026-12-31 07:33:52.164044+00:00,360,156
+Indonesia,Japan,1605,"Prepared or preserved crustaceans, molluscs",2021,export,104302050.139,UN Comtrade Public API,2026-12-31 07:33:52.164044+00:00,360,392
+Indonesia,South Korea,1605,"Prepared or preserved crustaceans, molluscs",2021,export,3323388.09,UN Comtrade Public API,2026-12-31 07:33:52.164044+00:00,360,410
+Indonesia,United States,1605,"Prepared or preserved crustaceans, molluscs",2021,export,998718578.37,UN Comtrade Public API,2026-12-31 07:33:52.164044+00:00,360,842
+Indonesia,India,1605,"Prepared or preserved crustaceans, molluscs",2021,import,315119.0,UN Comtrade Public API,2026-12-31 07:33:56.060272+00:00,360,699
+Indonesia,China,1605,"Prepared or preserved crustaceans, molluscs",2021,import,656722.0,UN Comtrade Public API,2026-12-31 07:33:56.060272+00:00,360,156
+Indonesia,Japan,1605,"Prepared or preserved crustaceans, molluscs",2021,import,51828.0,UN Comtrade Public API,2026-12-31 07:33:56.060272+00:00,360,392
+Indonesia,South Korea,1605,"Prepared or preserved crustaceans, molluscs",2021,import,50547.0,UN Comtrade Public API,2026-12-31 07:33:56.060272+00:00,360,410
+Indonesia,United States,1605,"Prepared or preserved crustaceans, molluscs",2021,import,394363.0,UN Comtrade Public API,2026-12-31 07:33:56.060272+00:00,360,842
+Indonesia,China,1605,"Prepared or preserved crustaceans, molluscs",2022,export,9618929.633,UN Comtrade Public API,2026-12-31 07:34:01.749114+00:00,360,156
+Indonesia,Japan,1605,"Prepared or preserved crustaceans, molluscs",2022,export,121925524.828,UN Comtrade Public API,2026-12-31 07:34:01.749114+00:00,360,392
+Indonesia,South Korea,1605,"Prepared or preserved crustaceans, molluscs",2022,export,6325570.39,UN Comtrade Public API,2026-12-31 07:34:01.749114+00:00,360,410
+Indonesia,United States,1605,"Prepared or preserved crustaceans, molluscs",2022,export,829162514.876,UN Comtrade Public API,2026-12-31 07:34:01.749114+00:00,360,842
+Indonesia,South Korea,1605,"Prepared or preserved crustaceans, molluscs",2022,import,121941.0,UN Comtrade Public API,2026-12-31 07:34:06.305083+00:00,360,410
+Indonesia,China,1605,"Prepared or preserved crustaceans, molluscs",2022,import,769959.0,UN Comtrade Public API,2026-12-31 07:34:06.305083+00:00,360,156
+Indonesia,Japan,1605,"Prepared or preserved crustaceans, molluscs",2022,import,73995.0,UN Comtrade Public API,2026-12-31 07:34:06.305083+00:00,360,392
+Indonesia,United States,1605,"Prepared or preserved crustaceans, molluscs",2022,import,1979135.0,UN Comtrade Public API,2026-12-31 07:34:06.305083+00:00,360,842
+Indonesia,South Korea,1605,"Prepared or preserved crustaceans, molluscs",2023,export,5287447.138,UN Comtrade Public API,2026-12-31 07:34:10.288043+00:00,360,410
+Indonesia,India,1605,"Prepared or preserved crustaceans, molluscs",2023,export,5.6,UN Comtrade Public API,2026-12-31 07:34:10.288043+00:00,360,699
+Indonesia,China,1605,"Prepared or preserved crustaceans, molluscs",2023,export,9856346.419,UN Comtrade Public API,2026-12-31 07:34:10.288043+00:00,360,156
+Indonesia,Japan,1605,"Prepared or preserved crustaceans, molluscs",2023,export,92129359.089,UN Comtrade Public API,2026-12-31 07:34:10.288043+00:00,360,392
+Indonesia,United States,1605,"Prepared or preserved crustaceans, molluscs",2023,export,771245246.713,UN Comtrade Public API,2026-12-31 07:34:10.288043+00:00,360,842
+Indonesia,China,1605,"Prepared or preserved crustaceans, molluscs",2023,import,667658.0,UN Comtrade Public API,2026-12-31 07:34:13.701829+00:00,360,156
+Indonesia,United States,1605,"Prepared or preserved crustaceans, molluscs",2023,import,2431141.0,UN Comtrade Public API,2026-12-31 07:34:13.701829+00:00,360,842
+Indonesia,South Korea,1605,"Prepared or preserved crustaceans, molluscs",2023,import,155971.0,UN Comtrade Public API,2026-12-31 07:34:13.701829+00:00,360,410
+Indonesia,Japan,1605,"Prepared or preserved crustaceans, molluscs",2023,import,170722.0,UN Comtrade Public API,2026-12-31 07:34:13.701829+00:00,360,392
+Indonesia,Japan,1605,"Prepared or preserved crustaceans, molluscs",2024,export,84440440.789,UN Comtrade Public API,2026-12-31 07:34:16.819451+00:00,360,392
+Indonesia,United States,1605,"Prepared or preserved crustaceans, molluscs",2024,export,750731312.896,UN Comtrade Public API,2026-12-31 07:34:16.819451+00:00,360,842
+Indonesia,China,1605,"Prepared or preserved crustaceans, molluscs",2024,export,14995843.546,UN Comtrade Public API,2026-12-31 07:34:16.819451+00:00,360,156
+Indonesia,South Korea,1605,"Prepared or preserved crustaceans, molluscs",2024,export,4386918.617,UN Comtrade Public API,2026-12-31 07:34:16.819451+00:00,360,410
+Indonesia,South Korea,1605,"Prepared or preserved crustaceans, molluscs",2024,import,182219.0,UN Comtrade Public API,2026-12-31 07:34:20.062362+00:00,360,410
+Indonesia,India,1605,"Prepared or preserved crustaceans, molluscs",2024,import,143.0,UN Comtrade Public API,2026-12-31 07:34:20.062362+00:00,360,699
+Indonesia,United States,1605,"Prepared or preserved crustaceans, molluscs",2024,import,1248939.0,UN Comtrade Public API,2026-12-31 07:34:20.062362+00:00,360,842
+Indonesia,China,1605,"Prepared or preserved crustaceans, molluscs",2024,import,848592.0,UN Comtrade Public API,2026-12-31 07:34:20.062362+00:00,360,156
+Indonesia,Japan,1605,"Prepared or preserved crustaceans, molluscs",2024,import,116214.0,UN Comtrade Public API,2026-12-31 07:34:20.062362+00:00,360,392
+Indonesia,Japan,1605,"Prepared or preserved crustaceans, molluscs",2025,export,100535543.899,UN Comtrade Public API,2026-12-31 07:34:22.443376+00:00,360,392
+Indonesia,United States,1605,"Prepared or preserved crustaceans, molluscs",2025,export,774082472.874,UN Comtrade Public API,2026-12-31 07:34:22.443376+00:00,360,842
+Indonesia,China,1605,"Prepared or preserved crustaceans, molluscs",2025,export,14681207.517,UN Comtrade Public API,2026-12-31 07:34:22.443376+00:00,360,156
+Indonesia,South Korea,1605,"Prepared or preserved crustaceans, molluscs",2025,export,1816370.146,UN Comtrade Public API,2026-12-31 07:34:22.443376+00:00,360,410
+Indonesia,China,1605,"Prepared or preserved crustaceans, molluscs",2025,import,1514613.268,UN Comtrade Public API,2026-12-31 07:34:27.169930+00:00,360,156
+Indonesia,South Korea,1605,"Prepared or preserved crustaceans, molluscs",2025,import,89942.49,UN Comtrade Public API,2026-12-31 07:34:27.169930+00:00,360,410
+Indonesia,Japan,1605,"Prepared or preserved crustaceans, molluscs",2025,import,684492.98,UN Comtrade Public API,2026-12-31 07:34:27.169930+00:00,360,392
+Indonesia,United States,1605,"Prepared or preserved crustaceans, molluscs",2025,import,496111.5,UN Comtrade Public API,2026-12-31 07:34:27.169930+00:00,360,842
+Indonesia,India,1605,"Prepared or preserved crustaceans, molluscs",2025,import,198697.36,UN Comtrade Public API,2026-12-31 07:34:27.169930+00:00,360,699
+Indonesia,South Korea,1513,Coconut oil and fractions,2020,export,38893722.01,UN Comtrade Public API,2026-12-31 07:34:29.864284+00:00,360,410
+Indonesia,United States,1513,Coconut oil and fractions,2020,export,267624284.0,UN Comtrade Public API,2026-12-31 07:34:29.864284+00:00,360,842
+Indonesia,China,1513,Coconut oil and fractions,2020,export,467949818.9,UN Comtrade Public API,2026-12-31 07:34:29.864284+00:00,360,156
+Indonesia,Japan,1513,Coconut oil and fractions,2020,export,40997484.57,UN Comtrade Public API,2026-12-31 07:34:29.864284+00:00,360,392
+Indonesia,India,1513,Coconut oil and fractions,2020,export,57212508.9,UN Comtrade Public API,2026-12-31 07:34:29.864284+00:00,360,699
+Indonesia,Japan,1513,Coconut oil and fractions,2020,import,675727.0,UN Comtrade Public API,2026-12-31 07:34:36.515409+00:00,360,392
+Indonesia,United States,1513,Coconut oil and fractions,2020,import,242259.0,UN Comtrade Public API,2026-12-31 07:34:36.515409+00:00,360,842
+Indonesia,India,1513,Coconut oil and fractions,2020,import,12.0,UN Comtrade Public API,2026-12-31 07:34:36.515409+00:00,360,699
+Indonesia,South Korea,1513,Coconut oil and fractions,2020,import,56094.0,UN Comtrade Public API,2026-12-31 07:34:36.515409+00:00,360,410
+Indonesia,China,1513,Coconut oil and fractions,2021,export,745363841.083,UN Comtrade Public API,2026-12-31 07:34:39.491875+00:00,360,156
+Indonesia,Japan,1513,Coconut oil and fractions,2021,export,70864014.236,UN Comtrade Public API,2026-12-31 07:34:39.491875+00:00,360,392
+Indonesia,South Korea,1513,Coconut oil and fractions,2021,export,59108810.28,UN Comtrade Public API,2026-12-31 07:34:39.491875+00:00,360,410
+Indonesia,India,1513,Coconut oil and fractions,2021,export,22020595.56,UN Comtrade Public API,2026-12-31 07:34:39.491875+00:00,360,699
+Indonesia,United States,1513,Coconut oil and fractions,2021,export,560810191.402,UN Comtrade Public API,2026-12-31 07:34:39.491875+00:00,360,842
+Indonesia,South Korea,1513,Coconut oil and fractions,2021,import,49516.0,UN Comtrade Public API,2026-12-31 07:34:43.107110+00:00,360,410
+Indonesia,United States,1513,Coconut oil and fractions,2021,import,651.0,UN Comtrade Public API,2026-12-31 07:34:43.107110+00:00,360,842
+Indonesia,India,1513,Coconut oil and fractions,2022,export,3582049.31,UN Comtrade Public API,2026-12-31 07:34:47.802314+00:00,360,699
+Indonesia,United States,1513,Coconut oil and fractions,2022,export,699435747.661,UN Comtrade Public API,2026-12-31 07:34:47.802314+00:00,360,842
+Indonesia,China,1513,Coconut oil and fractions,2022,export,639951426.28,UN Comtrade Public API,2026-12-31 07:34:47.802314+00:00,360,156
+Indonesia,Japan,1513,Coconut oil and fractions,2022,export,45943260.95,UN Comtrade Public API,2026-12-31 07:34:47.802314+00:00,360,392
+Indonesia,South Korea,1513,Coconut oil and fractions,2022,export,54764925.08,UN Comtrade Public API,2026-12-31 07:34:47.802314+00:00,360,410
+Indonesia,India,1513,Coconut oil and fractions,2022,import,3814410.0,UN Comtrade Public API,2026-12-31 07:34:49.559086+00:00,360,699
+Indonesia,United States,1513,Coconut oil and fractions,2022,import,2043.0,UN Comtrade Public API,2026-12-31 07:34:49.559086+00:00,360,842
+Indonesia,Japan,1513,Coconut oil and fractions,2022,import,189.0,UN Comtrade Public API,2026-12-31 07:34:49.559086+00:00,360,392
+Indonesia,China,1513,Coconut oil and fractions,2022,import,24236.0,UN Comtrade Public API,2026-12-31 07:34:49.559086+00:00,360,156
+Indonesia,South Korea,1513,Coconut oil and fractions,2022,import,43419.0,UN Comtrade Public API,2026-12-31 07:34:49.559086+00:00,360,410
+Indonesia,India,1513,Coconut oil and fractions,2023,export,2481724.9,UN Comtrade Public API,2026-12-31 07:34:54.788213+00:00,360,699
+Indonesia,South Korea,1513,Coconut oil and fractions,2023,export,29617067.05,UN Comtrade Public API,2026-12-31 07:34:54.788213+00:00,360,410
+Indonesia,Japan,1513,Coconut oil and fractions,2023,export,19161669.42,UN Comtrade Public API,2026-12-31 07:34:54.788213+00:00,360,392
+Indonesia,United States,1513,Coconut oil and fractions,2023,export,330471218.27,UN Comtrade Public API,2026-12-31 07:34:54.788213+00:00,360,842
+Indonesia,China,1513,Coconut oil and fractions,2023,export,607586715.701,UN Comtrade Public API,2026-12-31 07:34:54.788213+00:00,360,156
+Indonesia,United States,1513,Coconut oil and fractions,2023,import,355.0,UN Comtrade Public API,2026-12-31 07:35:04.662565+00:00,360,842
+Indonesia,China,1513,Coconut oil and fractions,2023,import,92209.0,UN Comtrade Public API,2026-12-31 07:35:04.662565+00:00,360,156
+Indonesia,Japan,1513,Coconut oil and fractions,2023,import,37.0,UN Comtrade Public API,2026-12-31 07:35:04.662565+00:00,360,392
+Indonesia,South Korea,1513,Coconut oil and fractions,2023,import,44167.0,UN Comtrade Public API,2026-12-31 07:35:04.662565+00:00,360,410
+Indonesia,India,1513,Coconut oil and fractions,2023,import,2038.0,UN Comtrade Public API,2026-12-31 07:35:04.662565+00:00,360,699
+Indonesia,China,1513,Coconut oil and fractions,2024,export,660070044.993,UN Comtrade Public API,2026-12-31 07:35:08.002363+00:00,360,156
+Indonesia,United States,1513,Coconut oil and fractions,2024,export,264800466.412,UN Comtrade Public API,2026-12-31 07:35:08.002363+00:00,360,842
+Indonesia,India,1513,Coconut oil and fractions,2024,export,8200475.12,UN Comtrade Public API,2026-12-31 07:35:08.002363+00:00,360,699
+Indonesia,South Korea,1513,Coconut oil and fractions,2024,export,36601221.81,UN Comtrade Public API,2026-12-31 07:35:08.002363+00:00,360,410
+Indonesia,Japan,1513,Coconut oil and fractions,2024,export,19719610.56,UN Comtrade Public API,2026-12-31 07:35:08.002363+00:00,360,392
+Indonesia,South Korea,1513,Coconut oil and fractions,2024,import,20387.0,UN Comtrade Public API,2026-12-31 07:35:11.515899+00:00,360,410
+Indonesia,United States,1513,Coconut oil and fractions,2024,import,1417.0,UN Comtrade Public API,2026-12-31 07:35:11.515899+00:00,360,842
+Indonesia,China,1513,Coconut oil and fractions,2024,import,43.0,UN Comtrade Public API,2026-12-31 07:35:11.515899+00:00,360,156
+Indonesia,Japan,1513,Coconut oil and fractions,2024,import,72.0,UN Comtrade Public API,2026-12-31 07:35:11.515899+00:00,360,392
+Indonesia,India,1513,Coconut oil and fractions,2024,import,10786.0,UN Comtrade Public API,2026-12-31 07:35:11.515899+00:00,360,699
+Indonesia,Japan,1513,Coconut oil and fractions,2025,export,35246891.77,UN Comtrade Public API,2026-12-31 07:35:12.815250+00:00,360,392
+Indonesia,United States,1513,Coconut oil and fractions,2025,export,624228970.806,UN Comtrade Public API,2026-12-31 07:35:12.815250+00:00,360,842
+Indonesia,India,1513,Coconut oil and fractions,2025,export,23605317.12,UN Comtrade Public API,2026-12-31 07:35:12.815250+00:00,360,699
+Indonesia,South Korea,1513,Coconut oil and fractions,2025,export,61567897.388,UN Comtrade Public API,2026-12-31 07:35:12.815250+00:00,360,410
+Indonesia,China,1513,Coconut oil and fractions,2025,export,962165962.383,UN Comtrade Public API,2026-12-31 07:35:12.815250+00:00,360,156
+Indonesia,United States,1513,Coconut oil and fractions,2025,import,1369.0,UN Comtrade Public API,2026-12-31 07:35:17.322813+00:00,360,842
+Indonesia,India,1513,Coconut oil and fractions,2025,import,2315.9,UN Comtrade Public API,2026-12-31 07:35:17.322813+00:00,360,699
+Indonesia,South Korea,1513,Coconut oil and fractions,2025,import,4128.942,UN Comtrade Public API,2026-12-31 07:35:17.322813+00:00,360,410
+Indonesia,China,1513,Coconut oil and fractions,2025,import,180.79,UN Comtrade Public API,2026-12-31 07:35:17.322813+00:00,360,156
+Indonesia,Japan,1513,Coconut oil and fractions,2025,import,41.0,UN Comtrade Public API,2026-12-31 07:35:17.322813+00:00,360,392
+Indonesia,China,1404,Vegetable products n.e.c.,2020,export,2901744.501,UN Comtrade Public API,2026-12-31 07:35:20.336530+00:00,360,156
+Indonesia,Japan,1404,Vegetable products n.e.c.,2020,export,232899988.875,UN Comtrade Public API,2026-12-31 07:35:20.336530+00:00,360,392
+Indonesia,United States,1404,Vegetable products n.e.c.,2020,export,98554.66,UN Comtrade Public API,2026-12-31 07:35:20.336530+00:00,360,842
+Indonesia,India,1404,Vegetable products n.e.c.,2020,export,2641182.848,UN Comtrade Public API,2026-12-31 07:35:20.336530+00:00,360,699
+Indonesia,South Korea,1404,Vegetable products n.e.c.,2020,export,28174623.88,UN Comtrade Public API,2026-12-31 07:35:20.336530+00:00,360,410
+Indonesia,India,1404,Vegetable products n.e.c.,2020,import,80618.0,UN Comtrade Public API,2026-12-31 07:35:24.809351+00:00,360,699
+Indonesia,United States,1404,Vegetable products n.e.c.,2020,import,50714.0,UN Comtrade Public API,2026-12-31 07:35:24.809351+00:00,360,842
+Indonesia,Japan,1404,Vegetable products n.e.c.,2020,import,2085.0,UN Comtrade Public API,2026-12-31 07:35:24.809351+00:00,360,392
+Indonesia,China,1404,Vegetable products n.e.c.,2020,import,153728.0,UN Comtrade Public API,2026-12-31 07:35:24.809351+00:00,360,156
+Indonesia,China,1404,Vegetable products n.e.c.,2021,export,2929468.26,UN Comtrade Public API,2026-12-31 07:35:28.765796+00:00,360,156
+Indonesia,Japan,1404,Vegetable products n.e.c.,2021,export,344566914.832,UN Comtrade Public API,2026-12-31 07:35:28.765796+00:00,360,392
+Indonesia,South Korea,1404,Vegetable products n.e.c.,2021,export,13790786.33,UN Comtrade Public API,2026-12-31 07:35:28.765796+00:00,360,410
+Indonesia,United States,1404,Vegetable products n.e.c.,2021,export,197518.68,UN Comtrade Public API,2026-12-31 07:35:28.765796+00:00,360,842
+Indonesia,India,1404,Vegetable products n.e.c.,2021,export,7227074.965,UN Comtrade Public API,2026-12-31 07:35:28.765796+00:00,360,699
+Indonesia,South Korea,1404,Vegetable products n.e.c.,2021,import,10.0,UN Comtrade Public API,2026-12-31 07:35:34.102275+00:00,360,410
+Indonesia,Japan,1404,Vegetable products n.e.c.,2021,import,2521.0,UN Comtrade Public API,2026-12-31 07:35:34.102275+00:00,360,392
+Indonesia,China,1404,Vegetable products n.e.c.,2021,import,170182.0,UN Comtrade Public API,2026-12-31 07:35:34.102275+00:00,360,156
+Indonesia,India,1404,Vegetable products n.e.c.,2021,import,45089.0,UN Comtrade Public API,2026-12-31 07:35:34.102275+00:00,360,699
+Indonesia,United States,1404,Vegetable products n.e.c.,2021,import,39.0,UN Comtrade Public API,2026-12-31 07:35:34.102275+00:00,360,842
+Indonesia,China,1404,Vegetable products n.e.c.,2022,export,2784716.973,UN Comtrade Public API,2026-12-31 07:35:39.452364+00:00,360,156
+Indonesia,Japan,1404,Vegetable products n.e.c.,2022,export,393872861.322,UN Comtrade Public API,2026-12-31 07:35:39.452364+00:00,360,392
+Indonesia,South Korea,1404,Vegetable products n.e.c.,2022,export,31506713.143,UN Comtrade Public API,2026-12-31 07:35:39.452364+00:00,360,410
+Indonesia,India,1404,Vegetable products n.e.c.,2022,export,6787962.894,UN Comtrade Public API,2026-12-31 07:35:39.452364+00:00,360,699
+Indonesia,United States,1404,Vegetable products n.e.c.,2022,export,120255.42,UN Comtrade Public API,2026-12-31 07:35:39.452364+00:00,360,842
+Indonesia,China,1404,Vegetable products n.e.c.,2022,import,891806.0,UN Comtrade Public API,2026-12-31 07:35:42.081627+00:00,360,156
+Indonesia,Japan,1404,Vegetable products n.e.c.,2022,import,160.0,UN Comtrade Public API,2026-12-31 07:35:42.081627+00:00,360,392
+Indonesia,South Korea,1404,Vegetable products n.e.c.,2022,import,4.0,UN Comtrade Public API,2026-12-31 07:35:42.081627+00:00,360,410
+Indonesia,India,1404,Vegetable products n.e.c.,2022,import,86878.0,UN Comtrade Public API,2026-12-31 07:35:42.081627+00:00,360,699
+Indonesia,United States,1404,Vegetable products n.e.c.,2022,import,89.0,UN Comtrade Public API,2026-12-31 07:35:42.081627+00:00,360,842
+Indonesia,United States,1404,Vegetable products n.e.c.,2023,export,167592.71,UN Comtrade Public API,2026-12-31 07:35:45.650762+00:00,360,842
+Indonesia,India,1404,Vegetable products n.e.c.,2023,export,4729751.658,UN Comtrade Public API,2026-12-31 07:35:45.650762+00:00,360,699
+Indonesia,South Korea,1404,Vegetable products n.e.c.,2023,export,22776844.1,UN Comtrade Public API,2026-12-31 07:35:45.650762+00:00,360,410
+Indonesia,Japan,1404,Vegetable products n.e.c.,2023,export,552710628.253,UN Comtrade Public API,2026-12-31 07:35:45.650762+00:00,360,392
+Indonesia,China,1404,Vegetable products n.e.c.,2023,export,4485994.826,UN Comtrade Public API,2026-12-31 07:35:45.650762+00:00,360,156
+Indonesia,India,1404,Vegetable products n.e.c.,2023,import,144141.0,UN Comtrade Public API,2026-12-31 07:35:49.895322+00:00,360,699
+Indonesia,South Korea,1404,Vegetable products n.e.c.,2023,import,6.0,UN Comtrade Public API,2026-12-31 07:35:49.895322+00:00,360,410
+Indonesia,Japan,1404,Vegetable products n.e.c.,2023,import,166.0,UN Comtrade Public API,2026-12-31 07:35:49.895322+00:00,360,392
+Indonesia,China,1404,Vegetable products n.e.c.,2023,import,535993.0,UN Comtrade Public API,2026-12-31 07:35:49.895322+00:00,360,156
+Indonesia,United States,1404,Vegetable products n.e.c.,2024,export,131637.8,UN Comtrade Public API,2026-12-31 07:35:52.531383+00:00,360,842
+Indonesia,India,1404,Vegetable products n.e.c.,2024,export,9010083.63,UN Comtrade Public API,2026-12-31 07:35:52.531383+00:00,360,699
+Indonesia,South Korea,1404,Vegetable products n.e.c.,2024,export,1749465.6,UN Comtrade Public API,2026-12-31 07:35:52.531383+00:00,360,410
+Indonesia,Japan,1404,Vegetable products n.e.c.,2024,export,503170449.334,UN Comtrade Public API,2026-12-31 07:35:52.531383+00:00,360,392
+Indonesia,China,1404,Vegetable products n.e.c.,2024,export,3235135.383,UN Comtrade Public API,2026-12-31 07:35:52.531383+00:00,360,156
+Indonesia,China,1404,Vegetable products n.e.c.,2024,import,1259345.0,UN Comtrade Public API,2026-12-31 07:35:55.948802+00:00,360,156
+Indonesia,Japan,1404,Vegetable products n.e.c.,2024,import,3239.0,UN Comtrade Public API,2026-12-31 07:35:55.948802+00:00,360,392
+Indonesia,South Korea,1404,Vegetable products n.e.c.,2024,import,17.0,UN Comtrade Public API,2026-12-31 07:35:55.948802+00:00,360,410
+Indonesia,India,1404,Vegetable products n.e.c.,2024,import,194856.0,UN Comtrade Public API,2026-12-31 07:35:55.948802+00:00,360,699
+Indonesia,United States,1404,Vegetable products n.e.c.,2024,import,5222.0,UN Comtrade Public API,2026-12-31 07:35:55.948802+00:00,360,842
+Indonesia,United States,1404,Vegetable products n.e.c.,2025,export,553087.624,UN Comtrade Public API,2026-12-31 07:35:59.070547+00:00,360,842
+Indonesia,China,1404,Vegetable products n.e.c.,2025,export,3863058.417,UN Comtrade Public API,2026-12-31 07:35:59.070547+00:00,360,156
+Indonesia,Japan,1404,Vegetable products n.e.c.,2025,export,575358314.092,UN Comtrade Public API,2026-12-31 07:35:59.070547+00:00,360,392
+Indonesia,South Korea,1404,Vegetable products n.e.c.,2025,export,7133840.12,UN Comtrade Public API,2026-12-31 07:35:59.070547+00:00,360,410
+Indonesia,India,1404,Vegetable products n.e.c.,2025,export,4140064.288,UN Comtrade Public API,2026-12-31 07:35:59.070547+00:00,360,699
+Indonesia,India,1404,Vegetable products n.e.c.,2025,import,98222.0,UN Comtrade Public API,2026-12-31 07:36:03.109591+00:00,360,699
+Indonesia,United States,1404,Vegetable products n.e.c.,2025,import,3730.007,UN Comtrade Public API,2026-12-31 07:36:03.109591+00:00,360,842
+Indonesia,South Korea,1404,Vegetable products n.e.c.,2025,import,51.0,UN Comtrade Public API,2026-12-31 07:36:03.109591+00:00,360,410
+Indonesia,Japan,1404,Vegetable products n.e.c.,2025,import,738.0,UN Comtrade Public API,2026-12-31 07:36:03.109591+00:00,360,392
+Indonesia,China,1404,Vegetable products n.e.c.,2025,import,2513036.085,UN Comtrade Public API,2026-12-31 07:36:03.109591+00:00,360,156
+Indonesia,Japan,0304,Fish fillets and other fish meat,2020,export,61958449.559,UN Comtrade Public API,2026-12-31 07:36:07.963164+00:00,360,392
+Indonesia,South Korea,0304,Fish fillets and other fish meat,2020,export,12590781.53,UN Comtrade Public API,2026-12-31 07:36:07.963164+00:00,360,410
+Indonesia,India,0304,Fish fillets and other fish meat,2020,export,2707.87,UN Comtrade Public API,2026-12-31 07:36:07.963164+00:00,360,699
+Indonesia,United States,0304,Fish fillets and other fish meat,2020,export,259499003.805,UN Comtrade Public API,2026-12-31 07:36:07.963164+00:00,360,842
+Indonesia,China,0304,Fish fillets and other fish meat,2020,export,23214088.797,UN Comtrade Public API,2026-12-31 07:36:07.963164+00:00,360,156
+Indonesia,China,0304,Fish fillets and other fish meat,2020,import,1140752.0,UN Comtrade Public API,2026-12-31 07:36:18.045774+00:00,360,156
+Indonesia,Japan,0304,Fish fillets and other fish meat,2020,import,558558.0,UN Comtrade Public API,2026-12-31 07:36:18.045774+00:00,360,392
+Indonesia,South Korea,0304,Fish fillets and other fish meat,2020,import,6844.0,UN Comtrade Public API,2026-12-31 07:36:18.045774+00:00,360,410
+Indonesia,India,0304,Fish fillets and other fish meat,2020,import,589088.0,UN Comtrade Public API,2026-12-31 07:36:18.045774+00:00,360,699
+Indonesia,United States,0304,Fish fillets and other fish meat,2020,import,670724.0,UN Comtrade Public API,2026-12-31 07:36:18.045774+00:00,360,842
+Indonesia,China,0304,Fish fillets and other fish meat,2021,export,10188690.581,UN Comtrade Public API,2026-12-31 07:36:19.739730+00:00,360,156
+Indonesia,Japan,0304,Fish fillets and other fish meat,2021,export,64452121.5,UN Comtrade Public API,2026-12-31 07:36:19.739730+00:00,360,392
+Indonesia,South Korea,0304,Fish fillets and other fish meat,2021,export,10978097.042,UN Comtrade Public API,2026-12-31 07:36:19.739730+00:00,360,410
+Indonesia,United States,0304,Fish fillets and other fish meat,2021,export,300368464.398,UN Comtrade Public API,2026-12-31 07:36:19.739730+00:00,360,842
+Indonesia,China,0304,Fish fillets and other fish meat,2021,import,1287735.0,UN Comtrade Public API,2026-12-31 07:36:23.440733+00:00,360,156
+Indonesia,Japan,0304,Fish fillets and other fish meat,2021,import,567680.0,UN Comtrade Public API,2026-12-31 07:36:23.440733+00:00,360,392
+Indonesia,South Korea,0304,Fish fillets and other fish meat,2021,import,13106.0,UN Comtrade Public API,2026-12-31 07:36:23.440733+00:00,360,410
+Indonesia,India,0304,Fish fillets and other fish meat,2021,import,1001692.0,UN Comtrade Public API,2026-12-31 07:36:23.440733+00:00,360,699
+Indonesia,United States,0304,Fish fillets and other fish meat,2021,import,1729643.0,UN Comtrade Public API,2026-12-31 07:36:23.440733+00:00,360,842
+Indonesia,China,0304,Fish fillets and other fish meat,2022,export,5651216.397,UN Comtrade Public API,2026-12-31 07:36:27.564684+00:00,360,156
+Indonesia,Japan,0304,Fish fillets and other fish meat,2022,export,92408555.4,UN Comtrade Public API,2026-12-31 07:36:27.564684+00:00,360,392
+Indonesia,South Korea,0304,Fish fillets and other fish meat,2022,export,20778167.65,UN Comtrade Public API,2026-12-31 07:36:27.564684+00:00,360,410
+Indonesia,India,0304,Fish fillets and other fish meat,2022,export,194.0,UN Comtrade Public API,2026-12-31 07:36:27.564684+00:00,360,699
+Indonesia,United States,0304,Fish fillets and other fish meat,2022,export,418622204.417,UN Comtrade Public API,2026-12-31 07:36:27.564684+00:00,360,842
+Indonesia,China,0304,Fish fillets and other fish meat,2022,import,2917557.0,UN Comtrade Public API,2026-12-31 07:36:32.116029+00:00,360,156
+Indonesia,Japan,0304,Fish fillets and other fish meat,2022,import,283318.0,UN Comtrade Public API,2026-12-31 07:36:32.116029+00:00,360,392
+Indonesia,South Korea,0304,Fish fillets and other fish meat,2022,import,232884.0,UN Comtrade Public API,2026-12-31 07:36:32.116029+00:00,360,410
+Indonesia,India,0304,Fish fillets and other fish meat,2022,import,83412.0,UN Comtrade Public API,2026-12-31 07:36:32.116029+00:00,360,699
+Indonesia,United States,0304,Fish fillets and other fish meat,2022,import,1426124.0,UN Comtrade Public API,2026-12-31 07:36:32.116029+00:00,360,842
+Indonesia,South Korea,0304,Fish fillets and other fish meat,2023,export,16176830.89,UN Comtrade Public API,2026-12-31 07:36:36.447864+00:00,360,410
+Indonesia,United States,0304,Fish fillets and other fish meat,2023,export,344624513.706,UN Comtrade Public API,2026-12-31 07:36:36.447864+00:00,360,842
+Indonesia,India,0304,Fish fillets and other fish meat,2023,export,2405.31,UN Comtrade Public API,2026-12-31 07:36:36.447864+00:00,360,699
+Indonesia,Japan,0304,Fish fillets and other fish meat,2023,export,65716508.388,UN Comtrade Public API,2026-12-31 07:36:36.447864+00:00,360,392
+Indonesia,China,0304,Fish fillets and other fish meat,2023,export,9189125.44,UN Comtrade Public API,2026-12-31 07:36:36.447864+00:00,360,156
+Indonesia,United States,0304,Fish fillets and other fish meat,2023,import,1894041.0,UN Comtrade Public API,2026-12-31 07:36:37.859554+00:00,360,842
+Indonesia,South Korea,0304,Fish fillets and other fish meat,2023,import,15246.0,UN Comtrade Public API,2026-12-31 07:36:37.859554+00:00,360,410
+Indonesia,China,0304,Fish fillets and other fish meat,2023,import,2796677.0,UN Comtrade Public API,2026-12-31 07:36:37.859554+00:00,360,156
+Indonesia,Japan,0304,Fish fillets and other fish meat,2023,import,745451.0,UN Comtrade Public API,2026-12-31 07:36:37.859554+00:00,360,392
+Indonesia,India,0304,Fish fillets and other fish meat,2023,import,918445.0,UN Comtrade Public API,2026-12-31 07:36:37.859554+00:00,360,699
+Indonesia,Japan,0304,Fish fillets and other fish meat,2024,export,56166909.844,UN Comtrade Public API,2026-12-31 07:36:44.276961+00:00,360,392
+Indonesia,China,0304,Fish fillets and other fish meat,2024,export,5871593.606,UN Comtrade Public API,2026-12-31 07:36:44.276961+00:00,360,156
+Indonesia,South Korea,0304,Fish fillets and other fish meat,2024,export,14503341.41,UN Comtrade Public API,2026-12-31 07:36:44.276961+00:00,360,410
+Indonesia,United States,0304,Fish fillets and other fish meat,2024,export,349207980.82,UN Comtrade Public API,2026-12-31 07:36:44.276961+00:00,360,842
+Indonesia,South Korea,0304,Fish fillets and other fish meat,2024,import,21706.0,UN Comtrade Public API,2026-12-31 07:36:46.656789+00:00,360,410
+Indonesia,China,0304,Fish fillets and other fish meat,2024,import,3947224.0,UN Comtrade Public API,2026-12-31 07:36:46.656789+00:00,360,156
+Indonesia,Japan,0304,Fish fillets and other fish meat,2024,import,1182312.0,UN Comtrade Public API,2026-12-31 07:36:46.656789+00:00,360,392
+Indonesia,India,0304,Fish fillets and other fish meat,2024,import,684812.0,UN Comtrade Public API,2026-12-31 07:36:46.656789+00:00,360,699
+Indonesia,United States,0304,Fish fillets and other fish meat,2024,import,762233.0,UN Comtrade Public API,2026-12-31 07:36:46.656789+00:00,360,842
+Indonesia,India,0304,Fish fillets and other fish meat,2025,export,77572.2,UN Comtrade Public API,2026-12-31 07:36:53.614253+00:00,360,699
+Indonesia,United States,0304,Fish fillets and other fish meat,2025,export,346943518.966,UN Comtrade Public API,2026-12-31 07:36:53.614253+00:00,360,842
+Indonesia,China,0304,Fish fillets and other fish meat,2025,export,4290168.47,UN Comtrade Public API,2026-12-31 07:36:53.614253+00:00,360,156
+Indonesia,Japan,0304,Fish fillets and other fish meat,2025,export,50427007.457,UN Comtrade Public API,2026-12-31 07:36:53.614253+00:00,360,392
+Indonesia,South Korea,0304,Fish fillets and other fish meat,2025,export,15179551.21,UN Comtrade Public API,2026-12-31 07:36:53.614253+00:00,360,410
+Indonesia,Japan,0304,Fish fillets and other fish meat,2025,import,1919601.355,UN Comtrade Public API,2026-12-31 07:36:56.072164+00:00,360,392
+Indonesia,China,0304,Fish fillets and other fish meat,2025,import,2863331.172,UN Comtrade Public API,2026-12-31 07:36:56.072164+00:00,360,156
+Indonesia,South Korea,0304,Fish fillets and other fish meat,2025,import,8923.8,UN Comtrade Public API,2026-12-31 07:36:56.072164+00:00,360,410
+Indonesia,United States,0304,Fish fillets and other fish meat,2025,import,2184752.45,UN Comtrade Public API,2026-12-31 07:36:56.072164+00:00,360,842
+Indonesia,India,0304,Fish fillets and other fish meat,2025,import,174437.12,UN Comtrade Public API,2026-12-31 07:36:56.072164+00:00,360,699
+Indonesia,South Korea,0901,Coffee,2020,export,9632809.642,UN Comtrade Public API,2026-12-31 07:36:59.493201+00:00,360,410
+Indonesia,Japan,0901,Coffee,2020,export,56049267.824,UN Comtrade Public API,2026-12-31 07:36:59.493201+00:00,360,392
+Indonesia,China,0901,Coffee,2020,export,13349732.365,UN Comtrade Public API,2026-12-31 07:36:59.493201+00:00,360,156
+Indonesia,United States,0901,Coffee,2020,export,202452242.502,UN Comtrade Public API,2026-12-31 07:36:59.493201+00:00,360,842
+Indonesia,India,0901,Coffee,2020,export,24567988.36,UN Comtrade Public API,2026-12-31 07:36:59.493201+00:00,360,699
+Indonesia,India,0901,Coffee,2020,import,44798.0,UN Comtrade Public API,2026-12-31 07:37:01.730043+00:00,360,699
+Indonesia,Japan,0901,Coffee,2020,import,31192.0,UN Comtrade Public API,2026-12-31 07:37:01.730043+00:00,360,392
+Indonesia,China,0901,Coffee,2020,import,147926.0,UN Comtrade Public API,2026-12-31 07:37:01.730043+00:00,360,156
+Indonesia,United States,0901,Coffee,2020,import,1032496.0,UN Comtrade Public API,2026-12-31 07:37:01.730043+00:00,360,842
+Indonesia,South Korea,0901,Coffee,2020,import,8291.0,UN Comtrade Public API,2026-12-31 07:37:01.730043+00:00,360,410
+Indonesia,India,0901,Coffee,2021,export,32054284.204,UN Comtrade Public API,2026-12-31 07:37:06.053208+00:00,360,699
+Indonesia,United States,0901,Coffee,2021,export,194820404.821,UN Comtrade Public API,2026-12-31 07:37:06.053208+00:00,360,842
+Indonesia,South Korea,0901,Coffee,2021,export,8472439.609,UN Comtrade Public API,2026-12-31 07:37:06.053208+00:00,360,410
+Indonesia,Japan,0901,Coffee,2021,export,65515363.824,UN Comtrade Public API,2026-12-31 07:37:06.053208+00:00,360,392
+Indonesia,China,0901,Coffee,2021,export,12998006.183,UN Comtrade Public API,2026-12-31 07:37:06.053208+00:00,360,156
+Indonesia,Japan,0901,Coffee,2021,import,41970.0,UN Comtrade Public API,2026-12-31 07:37:10.641587+00:00,360,392
+Indonesia,South Korea,0901,Coffee,2021,import,25324.0,UN Comtrade Public API,2026-12-31 07:37:10.641587+00:00,360,410
+Indonesia,India,0901,Coffee,2021,import,376.0,UN Comtrade Public API,2026-12-31 07:37:10.641587+00:00,360,699
+Indonesia,United States,0901,Coffee,2021,import,1018430.0,UN Comtrade Public API,2026-12-31 07:37:10.641587+00:00,360,842
+Indonesia,China,0901,Coffee,2021,import,169765.0,UN Comtrade Public API,2026-12-31 07:37:10.641587+00:00,360,156
+Indonesia,China,0901,Coffee,2022,export,31413737.194,UN Comtrade Public API,2026-12-31 07:37:16.191310+00:00,360,156
+Indonesia,South Korea,0901,Coffee,2022,export,13651806.82,UN Comtrade Public API,2026-12-31 07:37:16.191310+00:00,360,410
+Indonesia,India,0901,Coffee,2022,export,71653375.584,UN Comtrade Public API,2026-12-31 07:37:16.191310+00:00,360,699
+Indonesia,United States,0901,Coffee,2022,export,268915462.202,UN Comtrade Public API,2026-12-31 07:37:16.191310+00:00,360,842
+Indonesia,Japan,0901,Coffee,2022,export,59171447.414,UN Comtrade Public API,2026-12-31 07:37:16.191310+00:00,360,392
+Indonesia,Japan,0901,Coffee,2022,import,689828.0,UN Comtrade Public API,2026-12-31 07:37:18.386757+00:00,360,392
+Indonesia,South Korea,0901,Coffee,2022,import,36126.0,UN Comtrade Public API,2026-12-31 07:37:18.386757+00:00,360,410
+Indonesia,India,0901,Coffee,2022,import,52450.0,UN Comtrade Public API,2026-12-31 07:37:18.386757+00:00,360,699
+Indonesia,United States,0901,Coffee,2022,import,1254251.0,UN Comtrade Public API,2026-12-31 07:37:18.386757+00:00,360,842
+Indonesia,China,0901,Coffee,2022,import,327465.0,UN Comtrade Public API,2026-12-31 07:37:18.386757+00:00,360,156
+Indonesia,Japan,0901,Coffee,2023,export,63037085.526,UN Comtrade Public API,2026-12-31 07:37:21.038271+00:00,360,392
+Indonesia,South Korea,0901,Coffee,2023,export,11207354.29,UN Comtrade Public API,2026-12-31 07:37:21.038271+00:00,360,410
+Indonesia,India,0901,Coffee,2023,export,50233306.751,UN Comtrade Public API,2026-12-31 07:37:21.038271+00:00,360,699
+Indonesia,United States,0901,Coffee,2023,export,215969013.157,UN Comtrade Public API,2026-12-31 07:37:21.038271+00:00,360,842
+Indonesia,China,0901,Coffee,2023,export,32967578.762,UN Comtrade Public API,2026-12-31 07:37:21.038271+00:00,360,156
+Indonesia,Japan,0901,Coffee,2023,import,105982.0,UN Comtrade Public API,2026-12-31 07:37:29.912012+00:00,360,392
+Indonesia,South Korea,0901,Coffee,2023,import,23459.0,UN Comtrade Public API,2026-12-31 07:37:29.912012+00:00,360,410
+Indonesia,India,0901,Coffee,2023,import,567.0,UN Comtrade Public API,2026-12-31 07:37:29.912012+00:00,360,699
+Indonesia,United States,0901,Coffee,2023,import,438644.0,UN Comtrade Public API,2026-12-31 07:37:29.912012+00:00,360,842
+Indonesia,China,0901,Coffee,2023,import,509986.0,UN Comtrade Public API,2026-12-31 07:37:29.912012+00:00,360,156
+Indonesia,India,0901,Coffee,2024,export,27031065.19,UN Comtrade Public API,2026-12-31 07:37:31.745262+00:00,360,699
+Indonesia,China,0901,Coffee,2024,export,49023630.1,UN Comtrade Public API,2026-12-31 07:37:31.745262+00:00,360,156
+Indonesia,Japan,0901,Coffee,2024,export,89246828.873,UN Comtrade Public API,2026-12-31 07:37:31.745262+00:00,360,392
+Indonesia,South Korea,0901,Coffee,2024,export,12333929.811,UN Comtrade Public API,2026-12-31 07:37:31.745262+00:00,360,410
+Indonesia,United States,0901,Coffee,2024,export,307425745.749,UN Comtrade Public API,2026-12-31 07:37:31.745262+00:00,360,842
+Indonesia,China,0901,Coffee,2024,import,643554.0,UN Comtrade Public API,2026-12-31 07:37:39.072756+00:00,360,156
+Indonesia,United States,0901,Coffee,2024,import,179236.0,UN Comtrade Public API,2026-12-31 07:37:39.072756+00:00,360,842
+Indonesia,India,0901,Coffee,2024,import,7873.0,UN Comtrade Public API,2026-12-31 07:37:39.072756+00:00,360,699
+Indonesia,South Korea,0901,Coffee,2024,import,41136.0,UN Comtrade Public API,2026-12-31 07:37:39.072756+00:00,360,410
+Indonesia,Japan,0901,Coffee,2024,import,171605.0,UN Comtrade Public API,2026-12-31 07:37:39.072756+00:00,360,392
+Indonesia,Japan,0901,Coffee,2025,export,61338629.721,UN Comtrade Public API,2026-12-31 07:37:42.370974+00:00,360,392
+Indonesia,China,0901,Coffee,2025,export,94661438.121,UN Comtrade Public API,2026-12-31 07:37:42.370974+00:00,360,156
+Indonesia,United States,0901,Coffee,2025,export,342365549.697,UN Comtrade Public API,2026-12-31 07:37:42.370974+00:00,360,842
+Indonesia,India,0901,Coffee,2025,export,101211390.145,UN Comtrade Public API,2026-12-31 07:37:42.370974+00:00,360,699
+Indonesia,South Korea,0901,Coffee,2025,export,15941643.66,UN Comtrade Public API,2026-12-31 07:37:42.370974+00:00,360,410
+Indonesia,India,0901,Coffee,2025,import,423.0,UN Comtrade Public API,2026-12-31 07:37:46.731622+00:00,360,699
+Indonesia,China,0901,Coffee,2025,import,671803.815,UN Comtrade Public API,2026-12-31 07:37:46.731622+00:00,360,156
+Indonesia,Japan,0901,Coffee,2025,import,349050.889,UN Comtrade Public API,2026-12-31 07:37:46.731622+00:00,360,392
+Indonesia,South Korea,0901,Coffee,2025,import,56114.766,UN Comtrade Public API,2026-12-31 07:37:46.731622+00:00,360,410
+Indonesia,United States,0901,Coffee,2025,import,175636.2,UN Comtrade Public API,2026-12-31 07:37:46.731622+00:00,360,842
+Indonesia,United States,1804,Cocoa butter,2020,export,208849468.421,UN Comtrade Public API,2026-12-31 07:37:50.129267+00:00,360,842
+Indonesia,China,1804,Cocoa butter,2020,export,34785013.592,UN Comtrade Public API,2026-12-31 07:37:50.129267+00:00,360,156
+Indonesia,Japan,1804,Cocoa butter,2020,export,23606340.75,UN Comtrade Public API,2026-12-31 07:37:50.129267+00:00,360,392
+Indonesia,South Korea,1804,Cocoa butter,2020,export,652316.0,UN Comtrade Public API,2026-12-31 07:37:50.129267+00:00,360,410
+Indonesia,India,1804,Cocoa butter,2020,export,65079347.85,UN Comtrade Public API,2026-12-31 07:37:50.129267+00:00,360,699
+Indonesia,Japan,1804,Cocoa butter,2020,import,30734.0,UN Comtrade Public API,2026-12-31 07:37:53.048412+00:00,360,392
+Indonesia,India,1804,Cocoa butter,2021,export,79303868.818,UN Comtrade Public API,2026-12-31 07:37:56.533016+00:00,360,699
+Indonesia,United States,1804,Cocoa butter,2021,export,207116422.775,UN Comtrade Public API,2026-12-31 07:37:56.533016+00:00,360,842
+Indonesia,South Korea,1804,Cocoa butter,2021,export,280590.0,UN Comtrade Public API,2026-12-31 07:37:56.533016+00:00,360,410
+Indonesia,China,1804,Cocoa butter,2021,export,39519708.086,UN Comtrade Public API,2026-12-31 07:37:56.533016+00:00,360,156
+Indonesia,Japan,1804,Cocoa butter,2021,export,25452862.053,UN Comtrade Public API,2026-12-31 07:37:56.533016+00:00,360,392
+Indonesia,United States,1804,Cocoa butter,2021,import,50237.0,UN Comtrade Public API,2026-12-31 07:38:06.143464+00:00,360,842
+Indonesia,Japan,1804,Cocoa butter,2021,import,30820.0,UN Comtrade Public API,2026-12-31 07:38:06.143464+00:00,360,392
+Indonesia,China,1804,Cocoa butter,2021,import,661220.0,UN Comtrade Public API,2026-12-31 07:38:06.143464+00:00,360,156
+Indonesia,India,1804,Cocoa butter,2021,import,1.0,UN Comtrade Public API,2026-12-31 07:38:06.143464+00:00,360,699
+Indonesia,China,1804,Cocoa butter,2022,export,36234183.962,UN Comtrade Public API,2026-12-31 07:38:08.537060+00:00,360,156
+Indonesia,United States,1804,Cocoa butter,2022,export,160430008.719,UN Comtrade Public API,2026-12-31 07:38:08.537060+00:00,360,842
+Indonesia,India,1804,Cocoa butter,2022,export,86787983.615,UN Comtrade Public API,2026-12-31 07:38:08.537060+00:00,360,699
+Indonesia,South Korea,1804,Cocoa butter,2022,export,429680.0,UN Comtrade Public API,2026-12-31 07:38:08.537060+00:00,360,410
+Indonesia,Japan,1804,Cocoa butter,2022,export,20352696.426,UN Comtrade Public API,2026-12-31 07:38:08.537060+00:00,360,392
+Indonesia,Japan,2306,Oil-cake,2023,export,163203.054,UN Comtrade Public API,2026-12-31 07:38:14.899432+00:00,360,392
+Indonesia,China,2306,Oil-cake,2023,export,919342576.508,UN Comtrade Public API,2026-12-31 07:38:14.899432+00:00,360,156
+Indonesia,United States,2306,Oil-cake,2023,export,139.66,UN Comtrade Public API,2026-12-31 07:38:14.899432+00:00,360,842
+Indonesia,India,2306,Oil-cake,2023,export,25462771.442,UN Comtrade Public API,2026-12-31 07:38:14.899432+00:00,360,699
+Indonesia,South Korea,2306,Oil-cake,2023,export,185736267.025,UN Comtrade Public API,2026-12-31 07:38:14.899432+00:00,360,410

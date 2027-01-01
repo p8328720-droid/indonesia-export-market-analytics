@@ -37,12 +37,21 @@ def normalize(series: pd.Series) -> pd.Series:
     return (series - minimum) / (maximum - minimum)
 
 
-def calculate_potential(panel: pd.DataFrame) -> pd.DataFrame:
+def calculate_potential(
+    panel: pd.DataFrame,
+    weights: dict[str, float] | None = None,
+) -> pd.DataFrame:
     """Calculate CAGR, consistency, completeness, and weighted potential."""
+    selected_weights = weights or POTENTIAL_WEIGHTS
+    weight_total = sum(selected_weights.values())
+    normalized_weights = {
+        key: float(value) / weight_total for key, value in selected_weights.items()
+    }
     exports = panel[
         (panel["trade_flow"] == "export")
         & panel["trade_value"].notna()
     ].copy()
+    exports["hs_code"] = exports["hs_code"].astype("string").str.zfill(4)
     exports = exports.sort_values(["partner", "hs_code", "year"])
     rows: list[dict[str, Any]] = []
 
@@ -85,7 +94,7 @@ def calculate_potential(panel: pd.DataFrame) -> pd.DataFrame:
     result["latest_value_for_score"] = result["latest_value"]
     result.loc[
         result["small_value_flag"], "latest_value_for_score"
-    ] = np.minimum(
+    ] = np.maximum(
         result.loc[result["small_value_flag"], "latest_value_for_score"],
         SMALL_VALUE_THRESHOLD_USD,
     )
@@ -104,11 +113,12 @@ def calculate_potential(panel: pd.DataFrame) -> pd.DataFrame:
         result[f"{column}_normalized"] = normalize(result[column])
 
     result["potential_score"] = (
-        result["latest_value_for_score_normalized"] * POTENTIAL_WEIGHTS["latest_value"]
-        + result["cagr_for_score_normalized"] * POTENTIAL_WEIGHTS["cagr"]
+        result["latest_value_for_score_normalized"]
+        * normalized_weights["latest_value"]
+        + result["cagr_for_score_normalized"] * normalized_weights["cagr"]
         + result["growth_consistency_for_score_normalized"]
-        * POTENTIAL_WEIGHTS["growth_consistency"]
-        + result["completeness_normalized"] * POTENTIAL_WEIGHTS["completeness"]
+        * normalized_weights["growth_consistency"]
+        + result["completeness_normalized"] * normalized_weights["completeness"]
     )
     result["potential_score"] = (result["potential_score"] * 100).round(2)
     result["rank"] = result["potential_score"].rank(
@@ -143,7 +153,7 @@ def build_recommendations(scores: pd.DataFrame, limit: int = 10) -> pd.DataFrame
     recommendations["status"] = np.where(
         recommendations["completeness"] < 1,
         "sementara",
-        "stabilitas data lengkap",
+        "data lengkap",
     )
     return recommendations
 
@@ -151,7 +161,7 @@ def build_recommendations(scores: pd.DataFrame, limit: int = 10) -> pd.DataFrame
 def run_analysis(input_path: Path | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Run export potential analysis and persist outputs."""
     path = input_path or ANALYSIS_DIR / "trade_data_processed.csv"
-    panel = pd.read_csv(path)
+    panel = pd.read_csv(path, dtype={"hs_code": "string"})
     scores = calculate_potential(panel)
     recommendations = build_recommendations(scores)
     ANALYSIS_DIR.mkdir(parents=True, exist_ok=True)

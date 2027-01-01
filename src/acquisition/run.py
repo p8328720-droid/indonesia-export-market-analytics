@@ -10,7 +10,7 @@ from pathlib import Path
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
-from config.settings import DATABASE_URL, LOG_DIR
+from config.settings import DATABASE_URL, LOG_DIR, SELECTED_HS4
 from src.acquisition.comtrade import ComtradeClient
 from src.acquisition.models import Base
 from src.acquisition.service import AcquisitionService
@@ -47,7 +47,7 @@ def main() -> None:
             count = service.retry_failed()
             print(f"Retried failed requests; upserted {count} trade rows")
             return
-        hs_codes = args.hs_codes or service.discover_hs4()
+        hs_codes = args.hs_codes or list(SELECTED_HS4)
         count = service.acquire_hs4(hs_codes)
         print(f"Upserted {count} trade rows")
 

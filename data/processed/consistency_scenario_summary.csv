@@ -1,0 +1,5 @@
+scenario,top10_overlap,changed_rank_count,new_recommendations,removed_recommendations
+baseline,10,0,,
+tahun_terakhir_hilang,10,3,,
+satu_nilai_naik_100_persen,9,7,United States|1404,South Korea|2701
+indikator_dihapus,9,5,India|0304,China|1513

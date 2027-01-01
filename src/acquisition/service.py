@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session, aliased
 
 from config.settings import (
     API,
+    HS4_LABELS,
     HS_SELECTION,
     PARTNERS,
     REPORTER,
@@ -263,7 +264,7 @@ class AcquisitionService:
                     "reporter": REPORTER["name"],
                     "partner": partner_lookup.get(partner_code, partner_code),
                     "hs_code": hs_code,
-                    "product": row.get("cmdDesc") or hs_code,
+                    "product": row.get("cmdDesc") or HS4_LABELS.get(hs_code, hs_code),
                     "year": int(row.get("refYear") or row.get("period")),
                     "trade_flow": flow_name,
                     "trade_value": float(value),

@@ -112,7 +112,7 @@ def cluster_scores(
 def run_clustering(input_path: Path | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Run K-Means evaluation and persist cluster assignments."""
     path = input_path or ML_DIR / "export_potential_scores.csv"
-    scores = pd.read_csv(path)
+    scores = pd.read_csv(path, dtype={"hs_code": "string"})
     matrix, _ = prepare_features(scores)
     evaluation = evaluate_k(matrix)
     k = choose_k(evaluation)
