@@ -1,0 +1,26 @@
+metric,value
+validation_raw_rows,477
+validation_valid_rows,477
+validation_invalid_type_rows,0
+validation_invalid_year_rows,0
+validation_invalid_flow_rows,0
+validation_invalid_value_rows,0
+validation_invalid_retrieved_at_rows,0
+validation_negative_value_rows,0
+validation_duplicate_rows,0
+completeness_expected_rows,1800
+completeness_valid_rows,477
+completeness_missing_rows,1323
+completeness_missing_rate,0.735
+completeness_expected_hs4,30
+completeness_actual_hs4,10
+2025_partner_China_rows,16
+2025_partner_China_complete,False
+2025_partner_Japan_rows,16
+2025_partner_Japan_complete,False
+2025_partner_India_rows,14
+2025_partner_India_complete,False
+2025_partner_United States_rows,15
+2025_partner_United States_complete,False
+2025_partner_South Korea_rows,15
+2025_partner_South Korea_complete,False
