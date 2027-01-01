@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS acquisition_log (
     id BIGSERIAL PRIMARY KEY,
     request_key VARCHAR(500) NOT NULL,
     reporter_code VARCHAR(10) NOT NULL,
-    partner_code VARCHAR(10) NOT NULL,
+    partner_code VARCHAR(100) NOT NULL,
     hs_code VARCHAR(20),
     year INTEGER NOT NULL,
     trade_flow VARCHAR(10) NOT NULL,

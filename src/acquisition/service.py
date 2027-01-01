@@ -5,14 +5,14 @@ from __future__ import annotations
 import logging
 from collections import defaultdict
 from datetime import datetime, timezone
-from pathlib import Path
 from typing import Any
 
+from sqlalchemy import exists, select, update
 from sqlalchemy.dialects.postgresql import insert
-from sqlalchemy.orm import Session
-from sqlalchemy import select
+from sqlalchemy.orm import Session, aliased
 
 from config.settings import (
+    API,
     HS_SELECTION,
     PARTNERS,
     REPORTER,
@@ -28,11 +28,17 @@ LOGGER = logging.getLogger(__name__)
 
 
 def aggregate_hs4(payload: dict[str, Any]) -> dict[str, float]:
-    """Aggregate H6 rows to HS4, using primaryValue when available."""
+    """Aggregate only valid HS4 rows from H6 responses."""
     totals: dict[str, float] = defaultdict(float)
     for row in payload.get("data", []):
         code = str(row.get("cmdCode") or "")
-        if len(code) < 4 or code == "TOTAL":
+        if len(code) != 6 or not code.isdigit():
+            continue
+        if row.get("partner2Code", 0) not in (0, "0", None):
+            continue
+        if str(row.get("customsCode", "C00")) != "C00":
+            continue
+        if int(row.get("motCode", 0) or 0) != 0:
             continue
         value = row.get("primaryValue")
         if value is None:
@@ -84,94 +90,145 @@ class AcquisitionService:
         totals: dict[tuple[str, int], dict[str, float]] = {}
         for partner_name, partner_code in PARTNERS.items():
             for year in SELECTION_YEARS:
-                payload, status = self.client.fetch(
-                    REPORTER["code"], partner_code, year, TRADE_FLOWS["export"]
-                )
-                totals[(partner_name, year)] = aggregate_hs4(payload)
-                self._log(
-                    partner_code,
-                    year,
-                    TRADE_FLOWS["export"],
-                    "success" if payload.get("data") else "empty",
-                    status,
-                    len(payload.get("data", [])),
-                    hs_code=None,
-                )
+                try:
+                    payload, status = self.client.fetch(
+                        REPORTER["code"], partner_code, year, TRADE_FLOWS["export"]
+                    )
+                    if payload.get("count", 0) >= API["max_records"]:
+                        raise RuntimeError(
+                            f"Discovery response is truncated at {API['max_records']} rows"
+                        )
+                    totals[(partner_name, year)] = aggregate_hs4(payload)
+                    self._log(
+                        partner_code,
+                        year,
+                        TRADE_FLOWS["export"],
+                        "success" if payload.get("data") else "empty",
+                        status,
+                        len(payload.get("data", [])),
+                        hs_code=None,
+                    )
+                except Exception as exc:
+                    LOGGER.exception(
+                        "Discovery failed partner=%s year=%s", partner_name, year
+                    )
+                    totals[(partner_name, year)] = {}
+                    self._log(
+                        partner_code,
+                        year,
+                        TRADE_FLOWS["export"],
+                        "failed",
+                        None,
+                        0,
+                        hs_code=None,
+                        message=str(exc),
+                    )
         return select_common_hs4(totals)
 
     def acquire_hs4(self, hs_codes: list[str]) -> int:
         """Acquire selected HS4 data for all configured partners, years, and flows."""
-        partner_codes = ",".join(PARTNERS.values())
         inserted = 0
         for hs_code in hs_codes:
             for year in YEARS:
                 for flow_name, flow_code in TRADE_FLOWS.items():
-                    try:
-                        payload, status = self.client.fetch(
-                            REPORTER["code"],
-                            partner_codes,
-                            year,
-                            flow_code,
-                            hs_code,
-                        )
-                        rows = self._map_rows(payload, hs_code, flow_name)
-                        inserted += self._upsert(rows)
-                        self._log(
-                            partner_codes,
-                            year,
-                            flow_code,
-                            "success" if rows else "empty",
-                            status,
-                            len(rows),
-                            hs_code=hs_code,
-                        )
-                    except Exception as exc:
-                        LOGGER.exception("Acquisition failed for %s %s %s", hs_code, year, flow_name)
-                        self._log(
-                            partner_codes,
-                            year,
-                            flow_code,
-                            "failed",
-                            None,
-                            0,
-                            hs_code=hs_code,
-                            message=str(exc),
-                        )
+                    for partner_name, partner_code in PARTNERS.items():
+                        try:
+                            payload, status = self.client.fetch(
+                                REPORTER["code"],
+                                partner_code,
+                                year,
+                                flow_code,
+                                hs_code,
+                            )
+                            rows = self._map_rows(payload, hs_code, flow_name)
+                            inserted += self._upsert(rows)
+                            self._log(
+                                partner_code,
+                                year,
+                                flow_code,
+                                "success" if rows else "empty",
+                                status,
+                                len(rows),
+                                hs_code=hs_code,
+                            )
+                        except Exception as exc:
+                            LOGGER.exception(
+                                "Acquisition failed for %s %s %s %s",
+                                partner_name,
+                                hs_code,
+                                year,
+                                flow_name,
+                            )
+                            self._log(
+                                partner_code,
+                                year,
+                                flow_code,
+                                "failed",
+                                None,
+                                0,
+                                hs_code=hs_code,
+                                message=str(exc),
+                            )
         self.session.commit()
         return inserted
 
     def retry_failed(self) -> int:
         """Retry only requests recorded as failed in acquisition_log."""
+        success_log = aliased(AcquisitionLog)
         failed = self.session.scalars(
-            select(AcquisitionLog).where(AcquisitionLog.status == "failed")
+            select(AcquisitionLog).where(
+                AcquisitionLog.status == "failed",
+                ~exists(
+                    select(success_log.id).where(
+                        success_log.request_key == AcquisitionLog.request_key,
+                        success_log.status == "success",
+                    )
+                ),
+            )
         ).all()
         inserted = 0
         for item in failed:
+            flow_name = {
+                "X": "export",
+                "M": "import",
+                "export": "export",
+                "import": "import",
+            }.get(item.trade_flow)
+            if flow_name is None:
+                continue
             try:
                 payload, status = self.client.fetch(
                     item.reporter_code,
                     item.partner_code,
                     item.year,
-                    item.trade_flow,
+                    TRADE_FLOWS[flow_name],
                     item.hs_code,
                 )
-                rows = self._map_rows(payload, item.hs_code, item.trade_flow)
+                rows = self._map_rows(payload, item.hs_code, flow_name)
                 inserted += self._upsert(rows)
                 self._log(
                     item.partner_code,
                     item.year,
-                    item.trade_flow,
+                    TRADE_FLOWS[flow_name],
                     "success" if rows else "empty",
                     status,
                     len(rows),
                     hs_code=item.hs_code,
+                )
+                self.session.execute(
+                    update(AcquisitionLog)
+                    .where(
+                        AcquisitionLog.request_key == item.request_key,
+                        AcquisitionLog.status == "failed",
+                    )
+                    .values(status="superseded")
                 )
             except Exception as exc:
                 LOGGER.exception("Retry failed for %s", item.request_key)
                 self._log(
                     item.partner_code,
                     item.year,
-                    item.trade_flow,
+                    TRADE_FLOWS[flow_name],
                     "failed",
                     None,
                     0,

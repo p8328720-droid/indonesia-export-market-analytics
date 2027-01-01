@@ -38,7 +38,7 @@ class AcquisitionLog(Base):
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
     request_key: Mapped[str] = mapped_column(String(500))
     reporter_code: Mapped[str] = mapped_column(String(10))
-    partner_code: Mapped[str] = mapped_column(String(10))
+    partner_code: Mapped[str] = mapped_column(String(100))
     hs_code: Mapped[str | None] = mapped_column(String(20))
     year: Mapped[int] = mapped_column(Integer)
     trade_flow: Mapped[str] = mapped_column(String(10))

@@ -20,6 +20,10 @@ Sistem memakai UN Comtrade Public API, bukan fitur download file.
 6. Ulangi hanya permintaan yang tercatat gagal:
    `py -3.11 -m src.acquisition.run --retry-failed`
 
+Catatan: public preview dibatasi 500 baris dan dapat menghabiskan kuota.
+Jika discovery terdeteksi terpotong atau API mengembalikan quota exceeded,
+akuisi tidak dianggap selesai dan tidak boleh dipalsukan dengan data dummy.
+
 Kode dipilih otomatis dari ekspor 2020-2024 yang tersedia di kelima partner.
 Detail endpoint, parameter, aturan pemilihan, bias, retry, dan dedup ada di
 [docs/acquisition.md](docs/acquisition.md).

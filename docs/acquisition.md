@@ -19,15 +19,22 @@ baris per permintaan.
 ## Pemilihan 30 HS4
 
 Tahap discovery mengambil ekspor Indonesia ke masing-masing lima partner
-pada 2020-2024. H6 ditambahkan ke HS4. HS4 dipilih jika tersedia untuk
-kelima partner setidaknya sekali pada rentang periode tersebut, lalu
-diperingkat berdasarkan jumlah `primaryValue` agregat 2020-2024. Tiga puluh
-terbesar dipilih.
+pada 2020-2024. Respons H6 agregat hanya dipakai jika kode komoditas terdiri
+dari enam digit, sehingga baris level HS4 tidak dijumlahkan bersama baris H6.
+HS4 dipilih jika tersedia untuk kelima partner setidaknya sekali pada rentang
+periode tersebut, lalu diperingkat berdasarkan jumlah `primaryValue` agregat
+2020-2024. Tiga puluh terbesar dipilih.
+
+Jika respons public preview mencapai 500 baris, proses discovery menghentikan
+pemilihan dan mencatat kegagalan karena respons mungkin terpotong. Public
+preview tidak menyediakan pagination untuk permintaan ini. Untuk
+menghilangkan keterbatasan tersebut diperlukan API berlangganan atau
+mekanisme lain yang resmi dan tidak memakai fitur download file.
 
 **Bias:** aturan ini mengutamakan komoditas yang tersedia di kelima negara
 setidaknya sekali dan bernilai ekspor terbesar secara agregat. Komoditas
-yang hanya populer pada satu negara atau tidak muncul dalam 500 baris
-preview dapat hilang. Jika API tidak cukup untuk menemukan 30 kode yang
+yang hanya populer pada satu negara atau tidak muncul dalam sampel preview yang tidak
+terpotong dapat hilang. Jika API tidak cukup untuk menemukan 30 kode yang
 memenuhi syarat, sistem berhenti dan melaporkan jumlah kode yang tersedia;
 tidak ada data dummy yang dibuat.
 

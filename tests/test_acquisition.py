@@ -15,6 +15,36 @@ def test_aggregate_hs4_uses_primary_value() -> None:
     assert aggregate_hs4(payload) == {"0101": 30}
 
 
+def test_aggregate_hs4_rejects_details_that_would_double_count() -> None:
+    payload = {
+        "data": [
+            {
+                "cmdCode": "010121",
+                "primaryValue": 10,
+                "partner2Code": 0,
+                "customsCode": "C00",
+                "motCode": 0,
+            },
+            {
+                "cmdCode": "010110",
+                "primaryValue": 5,
+                "partner2Code": 0,
+                "customsCode": "C00",
+                "motCode": 0,
+            },
+            {
+                "cmdCode": "010110",
+                "primaryValue": 100,
+                "partner2Code": 4,
+                "customsCode": "C00",
+                "motCode": 0,
+            },
+        ]
+    }
+
+    assert aggregate_hs4(payload) == {"0101": 15}
+
+
 def test_select_common_hs4_requires_every_partner_and_year() -> None:
     totals = {}
     for partner in ("A", "B", "C", "D", "E"):
