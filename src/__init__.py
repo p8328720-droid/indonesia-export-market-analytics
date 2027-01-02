@@ -1,1 +1,1 @@
-"""Indonesia export market analytics package."""
+"""Export potential analysis package."""

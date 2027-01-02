@@ -158,16 +158,5 @@ py -3.11 -m src.analysis.consistency
 ```
 
 Outputnya adalah `data/processed/consistency_scenarios.csv` dan
-`data/processed/consistency_scenario_summary.csv`. Ringkasan snapshot:
-
-- Tahun terakhir India HS 2701 hilang: overlap top-10 tetap 10, tetapi tiga
-  peringkat berubah.
-- Nilai India HS 2701 naik 100%: overlap top-10 turun menjadi 9; South Korea
-  HS 2701 keluar dan United States HS 1404 masuk.
-- Indikator kelengkapan dihapus: overlap top-10 menjadi 9; China HS 1513
-  keluar dan India HS 0304 masuk.
-
-Kepercayaan hasil saat ini dinilai sedang-rendah karena cakupan hanya 10 dari
-30 HS4 yang diwajibkan, meskipun lima rekomendasi teratas sebagian besar tetap
-bertahan pada skenario sensitivitas. Hasil bukan prediksi permintaan masa
-depan.
+`data/processed/consistency_scenario_summary.csv`. Ringkasan hasil ada di
+bagian "Uji konsistensi dan chatbot" serta `docs/consistency-ai.md`.

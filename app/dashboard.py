@@ -65,7 +65,7 @@ col1, col2, col3, col4 = st.columns(4)
 col1.metric("Baris valid", f"{len(valid):,}")
 col2.metric("Baris missing", f"{len(missing):,}")
 col3.metric("HS4 tersedia", valid["hs_code"].nunique())
-col4.metric("Nilai valid sesuai filter", f"USD {valid['trade_value'].sum():,.0f}")
+col4.metric(f"Nilai {flow} sesuai filter", f"USD {filtered['trade_value'].sum():,.0f}")
 
 st.subheader("Ringkasan kinerja perdagangan")
 if filtered.empty:

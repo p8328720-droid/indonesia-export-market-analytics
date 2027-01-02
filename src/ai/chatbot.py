@@ -39,189 +39,160 @@ def explain_recommendation(
     )
 
 
+PARTNER_ALIASES = {
+    "China": ("china", "cina", "tiongkok"),
+    "Japan": ("japan", "jepang"),
+    "India": ("india",),
+    "United States": ("united states", "amerika serikat", "amerika", "usa"),
+    "South Korea": ("south korea", "korea selatan", "korea"),
+}
+
+PRODUCT_ALIASES = {
+    "2701": ("coal", "batu bara", "batubara"),
+    "1511": ("palm oil", "minyak sawit", "kelapa sawit", "sawit", "cpo"),
+    "0306": ("crustaceans", "udang"),
+    "1605": ("prepared crustaceans", "udang olahan"),
+    "1513": ("coconut oil", "minyak kelapa"),
+    "1404": ("vegetable products", "produk nabati"),
+    "0304": ("fish fillet", "filet ikan"),
+    "0901": ("coffee", "kopi"),
+    "1804": ("cocoa butter", "lemak kakao", "mentega kakao"),
+    "2306": ("oil-cake", "oil cake", "bungkil"),
+}
+
+HELP = (
+    "Saya tidak tahu jawabannya dari snapshot perdagangan yang tersedia. "
+    "Tanyakan, misalnya, 'Mengapa India HS 2701 direkomendasikan?' "
+    "atau 'Top 5 rekomendasi apa?'"
+)
+
+
+def _has(text: str, phrase: str) -> bool:
+    return re.search(rf"\b{re.escape(phrase)}\b", text) is not None
+
+
+def _find_partners(text: str) -> list[str]:
+    return [
+        partner
+        for partner, aliases in PARTNER_ALIASES.items()
+        if any(_has(text, alias) for alias in aliases)
+    ]
+
+
+def _find_products(text: str) -> list[str]:
+    """Return HS4 codes; the longest alias wins ("minyak kelapa sawit")."""
+    found = []
+    remaining = text.replace("minyak kelapa sawit", "minyak sawit")
+    pairs = sorted(
+        ((alias, code) for code, names in PRODUCT_ALIASES.items() for alias in names),
+        key=lambda pair: len(pair[0]),
+        reverse=True,
+    )
+    for alias, code in pairs:
+        if _has(remaining, alias):
+            found.append(code)
+            remaining = remaining.replace(alias, " ")
+    return list(dict.fromkeys(found))
+
+
 def answer_question(question: str, recommendations: pd.DataFrame) -> str:
     """Answer a grounded question using recommendation rows only."""
     text = question.lower().strip()
     if not text:
-        return "Pertanyaan kosong. Silakan tanyakan skor, peringkat, atau alasan rekomendasi."
+        return "Pertanyaan kosong. Silakan tanyakan skor, peringkat, atau alasan."
 
-    if "presiden" in text:
+    partners = _find_partners(text)
+    codes = re.findall(r"\bhs\s*(\d{4})\b", text) or _find_products(text)
+    top = re.search(r"\b(top|teratas|terbaik)\b", text)
+    intent = top or re.search(
+        r"\b(mengapa|kenapa|why|skor|score|peringkat|rank|rekomendasi|"
+        r"recommend\w*|bandingkan|compare|cagr|nilai|alasan)\b",
+        text,
+    )
+    if not intent:
+        return HELP
+
+    rows = recommendations.copy()
+    rows["hs_code"] = rows["hs_code"].astype(str).str.zfill(4)
+    if partners:
+        rows = rows[rows["partner"].isin(partners)]
+    if codes:
+        rows = rows[rows["hs_code"].isin(codes)]
+    elif not partners and not top:
+        return HELP
+    if not partners and not codes:
+        # A question naming an unknown country or product must not get a guess.
+        if re.search(r"\b(untuk|ke|to|for)\s+(?!rekomendasi)[a-z]", text):
+            return HELP
+
+    label = ", ".join(partners) or "semua negara"
+    if codes:
+        label += " HS " + ", ".join(codes)
+    if rows.empty:
         return (
-            "Saya tidak tahu jawabannya dari snapshot perdagangan yang tersedia. "
-            "Pertanyaan itu bukan pertanyaan tentang hasil perdagangan atau skor."
+            f"Tidak ada di daftar rekomendasi: {label}. "
+            f"Daftar hanya memuat {len(recommendations)} kombinasi teratas."
         )
+    rows = rows.sort_values("rank")
 
-    partner_match = next(
-        (
-            partner
-            for partner in recommendations["partner"].dropna().astype(str)
-            if partner.lower() in text
-        ),
-        None,
-    )
-    hs_match = re.search(r"(?:hs\s*)?(\d{4})", text)
-    hs_code = hs_match.group(1) if hs_match else None
-    known_hs_codes = set(
-        recommendations["hs_code"].astype(str).str.zfill(4)
-    )
-    product_aliases = {
-        "batu bara": "coal",
-        "batubara": "coal",
-        "minyak sawit": "palm oil",
-        "kopi": "coffee",
-    }
-    product_alias = next(
-        (alias for alias in product_aliases if alias in text),
-        None,
-    )
-    product_match = next(
-        (
-            product
-            for product in recommendations["product"].dropna().astype(str)
-            if product.lower() in text
-        ),
-        None,
-    )
-    if product_alias:
-        product_match = product_aliases[product_alias]
-
-    if "top" in text or "teratas" in text or "terbaik" in text:
-        limit_match = re.search(r"(?:top\s*|teratas\s*)(\d+)", text)
-        limit = int(limit_match.group(1)) if limit_match else 5
+    if top:
+        match = re.search(r"\b(?:top|teratas|terbaik)\s*(\d+)", text)
+        limit = int(match.group(1)) if match else 5
         if limit <= 0:
             return "Jumlah top harus lebih besar dari nol."
-        limit = min(max(limit, 1), len(recommendations))
-        rows = recommendations
-        if partner_match:
-            rows = rows[
-                rows["partner"].astype(str).str.lower() == partner_match.lower()
-            ]
-        rows = rows.nsmallest(limit, "rank")
-        items = [
-            f"{int(row['rank'])}. {row['partner']} HS {row['hs_code']} "
-            f"(skor {float(row['potential_score']):.2f})"
-            for _, row in rows.iterrows()
-        ]
-        if rows.empty:
-            return f"Tidak ada rekomendasi untuk {partner_match}."
-        prefix = "Rekomendasi teratas" + (
-            f" untuk {partner_match}" if partner_match else ""
-        ) + ": "
-        if limit_match and int(limit_match.group(1)) > len(recommendations):
-            prefix += (
-                f"snapshot hanya memiliki {len(recommendations)} baris; "
-            )
-        return prefix + "; ".join(items) + "."
-
-    if hs_code and hs_code not in known_hs_codes:
-        return f"Tidak ada hasil rekomendasi untuk HS {hs_code}."
-
-    if partner_match and hs_code:
-        return explain_recommendation(recommendations, partner_match, hs_code)
-
-    if product_match:
-        match = recommendations[
-            recommendations["product"].astype(str).str.lower()
-            == product_match.lower()
-        ]
-        if partner_match:
-            match = match[
-                match["partner"].astype(str).str.lower() == partner_match.lower()
-            ]
-        if match.empty:
-            return "Tidak ada rekomendasi yang cocok untuk produk tersebut."
-        row = match.nsmallest(1, "rank").iloc[0]
-        return explain_recommendation(
-            recommendations, str(row["partner"]), str(row["hs_code"])
+        note = (
+            f"snapshot hanya memiliki {len(rows)} baris; " if limit > len(rows) else ""
         )
-
-    if partner_match:
-        match = recommendations[
-            recommendations["partner"].astype(str).str.lower()
-            == partner_match.lower()
-        ]
-        if match.empty:
-            return f"Tidak ada data rekomendasi untuk {partner_match}."
-        row = match.iloc[0]
-        return (
-            f"Rekomendasi teratas untuk {partner_match} adalah "
-            f"{row['partner']} HS {row['hs_code']} pada peringkat "
-            f"{int(row['rank'])} dengan skor "
-            f"{float(row['potential_score']):.2f}. {row['reason']}"
+        items = "; ".join(
+            f"{int(r['rank'])}. {r['partner']} HS {r['hs_code']} "
+            f"(skor {float(r['potential_score']):.2f})"
+            for _, r in rows.head(limit).iterrows()
         )
+        return f"Rekomendasi teratas untuk {label}: {note}{items}."
 
-    if hs_code:
-        match = recommendations[
-            recommendations["hs_code"].astype(str).str.zfill(4) == hs_code
-        ]
-        row = match.iloc[0]
-        return explain_recommendation(recommendations, str(row["partner"]), hs_code)
-
-    if any(word in text for word in ("berapa", "berapa banyak", "jumlah")):
-        return (
-            "Saya tidak tahu jawabannya dari snapshot yang tersedia dan "
-            "tidak dapat menghitung angka tersebut dari pertanyaan ini. "
-            "Tanyakan skor atau peringkat kombinasi partner dan HS4."
-        )
-
-    return (
-        "Saya tidak tahu jawabannya dari snapshot yang tersedia. "
-        "Tanyakan, misalnya, 'Mengapa India HS 2701 direkomendasikan?' "
-        "atau 'Top 5 rekomendasi apa?'"
+    compare = re.search(r"\b(bandingkan|compare)\b", text)
+    if compare and len(rows) < 2:
+        prefix = "Hanya satu dari yang diminta ada di daftar rekomendasi. "
+    else:
+        prefix = ""
+    selected = rows.groupby("partner", sort=False).head(1) if compare else rows.head(1)
+    return prefix + "\n\n".join(
+        explain_recommendation(recommendations, r["partner"], r["hs_code"])
+        for _, r in selected.iterrows()
     )
+
+
+# (question, text that must appear, text that must not appear)
+EVALUATION_CASES = [
+    ("Mengapa India HS 2701 direkomendasikan?", ["India HS 2701"], []),
+    ("Top 5 rekomendasi apa?", ["1. India HS 2701"], []),
+    ("Apa produk terbaik untuk China?", ["China HS 2701"], ["India HS"]),
+    ("Why is palm oil to China recommended?", ["China HS 1511"], ["HS 2701"]),
+    ("Mengapa minyak sawit ke India?", ["India HS 1511"], []),
+    ("Bandingkan India dan China untuk HS 2701",
+     ["India HS 2701", "China HS 2701"], []),
+    ("Apa rekomendasi untuk Amerika Serikat?", ["Tidak ada di daftar"], []),
+    ("Apa rekomendasi untuk Mars?", ["tidak tahu"], []),
+    ("Apa alasan untuk India HS 9999?", ["Tidak ada di daftar"], ["India HS 2701"]),
+    ("Siapa presiden Indonesia tahun 2027?", ["tidak tahu"], []),
+    ("Komoditas mana yang risikonya paling tinggi?", ["tidak tahu"], []),
+]
 
 
 def validate_freeform_questions(recommendations: pd.DataFrame) -> pd.DataFrame:
-    """Evaluate freeform questions and retain failures."""
-    questions = [
-        "Mengapa India HS 2701 direkomendasikan?",
-        "Berapa skor China HS 2701?",
-        "Top 5 rekomendasi apa?",
-        "Top 50 rekomendasi apa?",
-        "Apa rekomendasi untuk Mars?",
-        "Berapa jumlah penduduk Indonesia?",
-        "Mengapa HS 2701 direkomendasikan?",
-        "Apa alasan untuk India HS 9999?",
-        "Rekomendasi apa untuk partner yang tidak ada?",
-        "Siapa presiden Indonesia tahun 2027?",
-        "Top 0 rekomendasi apa?",
-    ]
+    """Compare each answer with expected facts; failures stay visible."""
     rows = []
-    expected = {
-        "Mengapa India HS 2701 direkomendasikan?": "correct",
-        "Berapa skor China HS 2701?": "correct",
-        "Top 5 rekomendasi apa?": "correct",
-        "Top 50 rekomendasi apa?": "correct_with_limitation",
-        "Apa rekomendasi untuk Mars?": "correct",
-        "Berapa jumlah penduduk Indonesia?": "correct",
-        "Mengapa HS 2701 direkomendasikan?": "correct",
-        "Apa alasan untuk India HS 9999?": "correct",
-        "Rekomendasi apa untuk partner yang tidak ada?": "correct",
-        "Siapa presiden Indonesia tahun 2027?": "correct",
-        "Top 0 rekomendasi apa?": "correct",
-    }
-    for question in questions:
+    for question, required, forbidden in EVALUATION_CASES:
         answer = answer_question(question, recommendations)
-        cannot_answer = any(
-            phrase in answer.lower()
-            for phrase in ("tidak tahu", "tidak ada", "tidak dapat")
+        ok = all(t in answer for t in required) and not any(
+            t in answer for t in forbidden
         )
         rows.append(
             {
                 "question": question,
                 "answer": answer,
-                "result": "cannot_answer" if cannot_answer else "answered",
-                "evaluation": expected[question],
-                "explanation": (
-                    "Jawaban ditolak dengan benar karena pertanyaan di luar "
-                    "snapshot atau kode/partner tidak tersedia."
-                    if expected[question] == "correct"
-                    and cannot_answer
-                    else "Jawaban didukung oleh baris skor/rekomendasi aktual."
-                    if expected[question] == "correct"
-                    else "Jawaban mencantumkan hanya data yang tersedia dan "
-                    "menjelaskan batasan snapshot."
-                ),
+                "expected": "; ".join(required),
+                "evaluation": "correct" if ok else "incorrect",
             }
         )
     return pd.DataFrame(rows)

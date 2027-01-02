@@ -39,8 +39,20 @@ Jawaban mengambil partner, HS4, skor, nilai, CAGR, konsistensi, kelengkapan,
 dan status langsung dari `export_recommendations.csv`. Karena jawaban
 dibatasi pada fakta yang ada, risiko hallucination berkurang.
 
-Validasi pertanyaan bebas dicatat pada `data/processed/ai_validation.csv`
-dengan kolom `evaluation` dan `explanation`, bukan `manual_review`. Pertanyaan
-di luar snapshot ditolak sebagai tidak diketahui. Pertanyaan dengan kode atau
-partner yang tidak tersedia juga ditolak. Sistem tidak melakukan prediksi
-dan tidak mengisi data yang tidak tersedia.
+Validasi pertanyaan bebas dicatat pada `data/processed/ai_validation.csv`.
+Setiap jawaban dibandingkan dengan fakta yang diharapkan (kolom `expected`),
+lalu diberi `correct` atau `incorrect`.
+
+Kesalahan yang ditemukan pada versi sebelumnya dan sudah diperbaiki:
+
+| Pertanyaan | Jawaban salah | Penyebab |
+|---|---|---|
+| Why is palm oil to China recommended? | Menjawab HS 2701 (batu bara) | Nama produk Inggris tidak dipetakan |
+| Mengapa minyak sawit ke India? | Tidak dikenali | Nama produk tidak cocok dengan label data |
+| Bandingkan India dan China untuk HS 2701 | Hanya India | Hanya satu negara yang dibaca |
+| Apa rekomendasi untuk Amerika Serikat? | Tidak dikenali | Nama negara Indonesia tidak dipetakan |
+
+Keterbatasan: chatbot berbasis aturan, hanya mengenal nama yang didaftarkan
+dan hanya membaca daftar 10 rekomendasi teratas. Kasus uji di atas dipakai
+saat memperbaiki kode, sehingga lulus semua tidak membuktikan chatbot benar
+untuk pertanyaan lain.
