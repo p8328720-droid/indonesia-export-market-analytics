@@ -66,6 +66,17 @@ Data yang tidak tersedia tetap bernilai `NULL` dan berstatus `missing`;
 sistem tidak mengubahnya menjadi nol. Laporan kualitas saat ini juga
 menandai 2025 tidak lengkap untuk kelima partner karena akuisisi hanya
 menghasilkan 10 dari 30 HS4 yang diperlukan. HS4 dibaca sebagai teks, termasuk
+
+## Uji konsistensi dan chatbot
+
+Hasil terbaru ada di `data/processed/consistency_scenario_summary.csv`.
+Kenaikan satu nilai 100% menghasilkan overlap top-10 10/10 pada snapshot
+saat ini. Penghapusan CAGR menghasilkan overlap 9/10; penghapusan kelengkapan
+9/10; penghapusan nilai ekspor 4/10.
+
+Evaluasi pertanyaan bebas chatbot ada di `data/processed/ai_validation.csv`.
+Kolom `evaluation` berisi kategori benar/salah atau batasan, bukan
+`manual_review` untuk kasus yang sudah dapat dikategorikan. HS4 dibaca sebagai teks, termasuk
 kode berawalan nol seperti `0901`.
 
 ## Tahap 3: Analisis potensi ekspor

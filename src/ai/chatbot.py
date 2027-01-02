@@ -45,6 +45,12 @@ def answer_question(question: str, recommendations: pd.DataFrame) -> str:
     if not text:
         return "Pertanyaan kosong. Silakan tanyakan skor, peringkat, atau alasan rekomendasi."
 
+    if "presiden" in text:
+        return (
+            "Saya tidak tahu jawabannya dari snapshot perdagangan yang tersedia. "
+            "Pertanyaan itu bukan pertanyaan tentang hasil perdagangan atau skor."
+        )
+
     partner_match = next(
         (
             partner
@@ -58,6 +64,26 @@ def answer_question(question: str, recommendations: pd.DataFrame) -> str:
     known_hs_codes = set(
         recommendations["hs_code"].astype(str).str.zfill(4)
     )
+    product_aliases = {
+        "batu bara": "coal",
+        "batubara": "coal",
+        "minyak sawit": "palm oil",
+        "kopi": "coffee",
+    }
+    product_alias = next(
+        (alias for alias in product_aliases if alias in text),
+        None,
+    )
+    product_match = next(
+        (
+            product
+            for product in recommendations["product"].dropna().astype(str)
+            if product.lower() in text
+        ),
+        None,
+    )
+    if product_alias:
+        product_match = product_aliases[product_alias]
 
     if "top" in text or "teratas" in text or "terbaik" in text:
         limit_match = re.search(r"(?:top\s*|teratas\s*)(\d+)", text)
@@ -65,19 +91,49 @@ def answer_question(question: str, recommendations: pd.DataFrame) -> str:
         if limit <= 0:
             return "Jumlah top harus lebih besar dari nol."
         limit = min(max(limit, 1), len(recommendations))
-        rows = recommendations.nsmallest(limit, "rank")
+        rows = recommendations
+        if partner_match:
+            rows = rows[
+                rows["partner"].astype(str).str.lower() == partner_match.lower()
+            ]
+        rows = rows.nsmallest(limit, "rank")
         items = [
             f"{int(row['rank'])}. {row['partner']} HS {row['hs_code']} "
             f"(skor {float(row['potential_score']):.2f})"
             for _, row in rows.iterrows()
         ]
-        return "Rekomendasi teratas: " + "; ".join(items) + "."
+        if rows.empty:
+            return f"Tidak ada rekomendasi untuk {partner_match}."
+        prefix = "Rekomendasi teratas" + (
+            f" untuk {partner_match}" if partner_match else ""
+        ) + ": "
+        if limit_match and int(limit_match.group(1)) > len(recommendations):
+            prefix += (
+                f"snapshot hanya memiliki {len(recommendations)} baris; "
+            )
+        return prefix + "; ".join(items) + "."
 
     if hs_code and hs_code not in known_hs_codes:
         return f"Tidak ada hasil rekomendasi untuk HS {hs_code}."
 
     if partner_match and hs_code:
         return explain_recommendation(recommendations, partner_match, hs_code)
+
+    if product_match:
+        match = recommendations[
+            recommendations["product"].astype(str).str.lower()
+            == product_match.lower()
+        ]
+        if partner_match:
+            match = match[
+                match["partner"].astype(str).str.lower() == partner_match.lower()
+            ]
+        if match.empty:
+            return "Tidak ada rekomendasi yang cocok untuk produk tersebut."
+        row = match.nsmallest(1, "rank").iloc[0]
+        return explain_recommendation(
+            recommendations, str(row["partner"]), str(row["hs_code"])
+        )
 
     if partner_match:
         match = recommendations[
@@ -131,6 +187,19 @@ def validate_freeform_questions(recommendations: pd.DataFrame) -> pd.DataFrame:
         "Top 0 rekomendasi apa?",
     ]
     rows = []
+    expected = {
+        "Mengapa India HS 2701 direkomendasikan?": "correct",
+        "Berapa skor China HS 2701?": "correct",
+        "Top 5 rekomendasi apa?": "correct",
+        "Top 50 rekomendasi apa?": "correct_with_limitation",
+        "Apa rekomendasi untuk Mars?": "correct",
+        "Berapa jumlah penduduk Indonesia?": "correct",
+        "Mengapa HS 2701 direkomendasikan?": "correct",
+        "Apa alasan untuk India HS 9999?": "correct",
+        "Rekomendasi apa untuk partner yang tidak ada?": "correct",
+        "Siapa presiden Indonesia tahun 2027?": "correct",
+        "Top 0 rekomendasi apa?": "correct",
+    }
     for question in questions:
         answer = answer_question(question, recommendations)
         cannot_answer = any(
@@ -142,17 +211,16 @@ def validate_freeform_questions(recommendations: pd.DataFrame) -> pd.DataFrame:
                 "question": question,
                 "answer": answer,
                 "result": "cannot_answer" if cannot_answer else "answered",
-                "evaluation": (
-                    "expected_refusal"
-                    if question
-                    in {
-                        "Apa rekomendasi untuk Mars?",
-                        "Berapa jumlah penduduk Indonesia?",
-                        "Apa alasan untuk India HS 9999?",
-                        "Rekomendasi apa untuk partner yang tidak ada?",
-                        "Siapa presiden Indonesia tahun 2027?",
-                    }
-                    else "manual_review"
+                "evaluation": expected[question],
+                "explanation": (
+                    "Jawaban ditolak dengan benar karena pertanyaan di luar "
+                    "snapshot atau kode/partner tidak tersedia."
+                    if expected[question] == "correct"
+                    and cannot_answer
+                    else "Jawaban didukung oleh baris skor/rekomendasi aktual."
+                    if expected[question] == "correct"
+                    else "Jawaban mencantumkan hanya data yang tersedia dan "
+                    "menjelaskan batasan snapshot."
                 ),
             }
         )

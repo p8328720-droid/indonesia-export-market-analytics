@@ -92,16 +92,15 @@ if not flow_comparison.empty:
         )
     )
 
-st.subheader("Tren ekspor per produk dan negara")
+st.subheader("Tren perdagangan per produk dan negara")
 trend = filtered.groupby(["year", "partner", "product"], as_index=False)[
     "trade_value"
 ].sum()
 if not trend.empty:
-    st.line_chart(
-        trend.pivot(
-            index="year", columns=["partner", "product"], values="trade_value"
-        )
+    chart = trend.assign(
+        seri=trend["partner"].astype(str) + " - " + trend["product"].astype(str)
     )
+    st.line_chart(chart.pivot(index="year", columns="seri", values="trade_value"))
     st.dataframe(trend, use_container_width=True)
 
 st.subheader("Analisis potensi ekspor")
