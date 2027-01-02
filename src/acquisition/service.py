@@ -127,49 +127,44 @@ class AcquisitionService:
         return select_common_hs4(totals)
 
     def acquire_hs4(self, hs_codes: list[str]) -> int:
-        """Acquire selected HS4 data for all configured partners, years, and flows."""
+        """Acquire 30 HS4 codes with one bulk request per partner/year."""
         inserted = 0
-        for hs_code in hs_codes:
-            for year in YEARS:
-                for flow_name, flow_code in TRADE_FLOWS.items():
-                    for partner_name, partner_code in PARTNERS.items():
-                        try:
-                            payload, status = self.client.fetch(
-                                REPORTER["code"],
-                                partner_code,
-                                year,
-                                flow_code,
-                                hs_code,
-                            )
-                            rows = self._map_rows(payload, hs_code, flow_name)
-                            inserted += self._upsert(rows)
-                            self._log(
-                                partner_code,
-                                year,
-                                flow_code,
-                                "success" if rows else "empty",
-                                status,
-                                len(rows),
-                                hs_code=hs_code,
-                            )
-                        except Exception as exc:
-                            LOGGER.exception(
-                                "Acquisition failed for %s %s %s %s",
-                                partner_name,
-                                hs_code,
-                                year,
-                                flow_name,
-                            )
-                            self._log(
-                                partner_code,
-                                year,
-                                flow_code,
-                                "failed",
-                                None,
-                                0,
-                                hs_code=hs_code,
-                                message=str(exc),
-                            )
+        commodity_codes = ",".join(hs_codes)
+        for year in YEARS:
+            for partner_name, partner_code in PARTNERS.items():
+                try:
+                    payload, status = self.client.fetch(
+                        REPORTER["code"],
+                        partner_code,
+                        year,
+                        ",".join(TRADE_FLOWS.values()),
+                        commodity_codes,
+                    )
+                    rows = self._map_rows(payload, hs_codes)
+                    inserted += self._upsert(rows)
+                    self._log(
+                        partner_code,
+                        year,
+                        ",".join(TRADE_FLOWS.values()),
+                        "success" if rows else "empty",
+                        status,
+                        len(rows),
+                        hs_code=commodity_codes,
+                    )
+                except Exception as exc:
+                    LOGGER.exception(
+                        "Acquisition failed for %s %s", partner_name, year
+                    )
+                    self._log(
+                        partner_code,
+                        year,
+                        ",".join(TRADE_FLOWS.values()),
+                        "failed",
+                        None,
+                        0,
+                        hs_code=commodity_codes,
+                        message=str(exc),
+                    )
         self.session.commit()
         return inserted
 
@@ -195,22 +190,27 @@ class AcquisitionService:
                 "export": "export",
                 "import": "import",
             }.get(item.trade_flow)
-            if flow_name is None:
+            request_flow = TRADE_FLOWS["export"] if item.trade_flow == "X,M" else None
+            if item.trade_flow == "X,M":
+                request_flow = ",".join(TRADE_FLOWS.values())
+            elif flow_name is not None:
+                request_flow = TRADE_FLOWS[flow_name]
+            if request_flow is None:
                 continue
             try:
                 payload, status = self.client.fetch(
                     item.reporter_code,
                     item.partner_code,
                     item.year,
-                    TRADE_FLOWS[flow_name],
+                    request_flow,
                     item.hs_code,
                 )
-                rows = self._map_rows(payload, item.hs_code, flow_name)
+                rows = self._map_rows(payload, item.hs_code.split(","), flow_name)
                 inserted += self._upsert(rows)
                 self._log(
                     item.partner_code,
                     item.year,
-                    TRADE_FLOWS[flow_name],
+                    request_flow,
                     "success" if rows else "empty",
                     status,
                     len(rows),
@@ -229,7 +229,7 @@ class AcquisitionService:
                 self._log(
                     item.partner_code,
                     item.year,
-                    TRADE_FLOWS[flow_name],
+                    request_flow,
                     "failed",
                     None,
                     0,
@@ -240,14 +240,21 @@ class AcquisitionService:
         return inserted
 
     def _map_rows(
-        self, payload: dict[str, Any], hs_code: str, flow_name: str
+        self,
+        payload: dict[str, Any],
+        hs_codes: str | list[str],
+        flow_name: str | None = None,
     ) -> list[dict[str, Any]]:
         retrieved_at = datetime.now(timezone.utc)
         rows: list[dict[str, Any]] = []
         partner_lookup = {code: name for name, code in PARTNERS.items()}
+        requested = [hs_codes] if isinstance(hs_codes, str) else hs_codes
+        requested_set = set(requested)
+        flow_lookup = {"X": "export", "M": "import"}
         for row in payload.get("data", []):
             code = str(row.get("cmdCode") or "")
-            if code[:4] != hs_code:
+            hs_code = code[:4]
+            if hs_code not in requested_set:
                 continue
             if row.get("partner2Code", 0) not in (0, "0"):
                 continue
@@ -259,6 +266,11 @@ class AcquisitionService:
             if value is None:
                 continue
             partner_code = str(row.get("partnerCode"))
+            row_flow = flow_lookup.get(str(row.get("flowCode")))
+            if flow_name is not None:
+                row_flow = flow_name
+            if row_flow not in TRADE_FLOWS:
+                continue
             rows.append(
                 {
                     "reporter": REPORTER["name"],
@@ -266,7 +278,7 @@ class AcquisitionService:
                     "hs_code": hs_code,
                     "product": row.get("cmdDesc") or HS4_LABELS.get(hs_code, hs_code),
                     "year": int(row.get("refYear") or row.get("period")),
-                    "trade_flow": flow_name,
+                    "trade_flow": row_flow,
                     "trade_value": float(value),
                     "source": "UN Comtrade Public API",
                     "retrieved_at": retrieved_at,

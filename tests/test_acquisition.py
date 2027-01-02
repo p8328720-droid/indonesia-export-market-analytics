@@ -57,3 +57,42 @@ def test_select_common_hs4_requires_every_partner_and_year() -> None:
     selected = select_common_hs4(totals, minimum=2)
 
     assert selected == ["0101", "0202"]
+
+
+def test_map_rows_accepts_bulk_hs_and_two_flows() -> None:
+    from src.acquisition.service import AcquisitionService
+
+    payload = {
+        "data": [
+            {
+                "cmdCode": "2701",
+                "partnerCode": 156,
+                "partner2Code": 0,
+                "customsCode": "C00",
+                "motCode": 0,
+                "primaryValue": 10,
+                "flowCode": "X",
+                "refYear": 2024,
+                "cmdDesc": "Coal",
+                "reporterCode": 360,
+            },
+            {
+                "cmdCode": "1511",
+                "partnerCode": 156,
+                "partner2Code": 0,
+                "customsCode": "C00",
+                "motCode": 0,
+                "primaryValue": 20,
+                "flowCode": "M",
+                "refYear": 2024,
+                "cmdDesc": "Palm oil",
+                "reporterCode": 360,
+            },
+        ]
+    }
+
+    service = object.__new__(AcquisitionService)
+    rows = service._map_rows(payload, ["2701", "1511"])
+
+    assert {row["trade_flow"] for row in rows} == {"export", "import"}
+    assert {row["hs_code"] for row in rows} == {"2701", "1511"}

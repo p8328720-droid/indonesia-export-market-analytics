@@ -11,7 +11,6 @@ from src.analysis.potential import calculate_potential
 
 
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
-TARGET = ("India", "2701", 2025)
 
 
 def _top_recommendations(scores: pd.DataFrame, limit: int = 10) -> pd.DataFrame:
@@ -38,19 +37,24 @@ def run_scenarios(
 
     missing = panel[
         ~(
-            (panel["partner"] == TARGET[0])
-            & (panel["hs_code"] == TARGET[1])
-            & (panel["year"] == TARGET[2])
+            (panel["year"] == 2025)
             & (panel["trade_flow"] == "export")
         )
     ].copy()
     missing_scores = calculate_potential(missing)
 
     doubled = panel.copy()
+    target = doubled[
+        (doubled["trade_flow"] == "export")
+        & (doubled["quality_status"] == "valid")
+    ].sort_values(["latest_value"] if "latest_value" in doubled else ["trade_value"]).iloc[-1]
+    target_partner = target["partner"]
+    target_hs_code = target["hs_code"]
+    target_year = target["year"]
     doubled.loc[
-        (doubled["partner"] == TARGET[0])
-        & (doubled["hs_code"] == TARGET[1])
-        & (doubled["year"] == TARGET[2])
+        (doubled["partner"] == target_partner)
+        & (doubled["hs_code"] == target_hs_code)
+        & (doubled["year"] == target_year)
         & (doubled["trade_flow"] == "export"),
         "trade_value",
     ] *= 2

@@ -7,6 +7,8 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+st.set_page_config(page_title="Indonesia Export Market Analytics", layout="wide")
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
@@ -25,16 +27,17 @@ clusters = load_csv("kmeans_clusters.csv", dtype={"hs_code": "string"})
 cluster_metrics = load_csv("kmeans_metrics.csv")
 scenario_summary = load_csv("consistency_scenario_summary.csv")
 
-st.set_page_config(page_title="Indonesia Export Market Analytics", layout="wide")
 st.title("Indonesia Export Market Analytics")
 st.caption("Dashboard analitis UN Comtrade 2020-2025")
 
 partners = ["Semua"] + sorted(panel["partner"].dropna().unique())
 selected_partner = st.sidebar.selectbox("Negara partner", partners)
 flow = st.sidebar.selectbox("Aliran perdagangan", ["export", "import"])
-product_options = sorted(panel["product"].dropna().unique())
+valid_products = sorted(
+    panel.loc[panel["quality_status"] == "valid", "product"].dropna().unique()
+)
 selected_products = st.sidebar.multiselect(
-    "Produk", product_options, default=product_options[:5]
+    "Produk", valid_products, default=valid_products[:5]
 )
 
 filtered = panel[
