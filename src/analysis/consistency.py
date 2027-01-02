@@ -47,7 +47,7 @@ def run_scenarios(
     target = doubled[
         (doubled["trade_flow"] == "export")
         & (doubled["quality_status"] == "valid")
-    ].sort_values(["latest_value"] if "latest_value" in doubled else ["trade_value"]).iloc[-1]
+    ].sort_values("trade_value").iloc[-1]
     target_partner = target["partner"]
     target_hs_code = target["hs_code"]
     target_year = target["year"]
@@ -60,19 +60,37 @@ def run_scenarios(
     ] *= 2
     doubled_scores = calculate_potential(doubled)
 
-    removed_weights = {
+    removed_completeness_weights = {
         "latest_value": POTENTIAL_WEIGHTS["latest_value"],
         "cagr": POTENTIAL_WEIGHTS["cagr"],
         "growth_consistency": POTENTIAL_WEIGHTS["growth_consistency"],
         "completeness": 0.0,
     }
-    removed_scores = calculate_potential(panel, weights=removed_weights)
+    removed_cagr_weights = {
+        "latest_value": POTENTIAL_WEIGHTS["latest_value"],
+        "cagr": 0.0,
+        "growth_consistency": POTENTIAL_WEIGHTS["growth_consistency"],
+        "completeness": POTENTIAL_WEIGHTS["completeness"],
+    }
+    removed_value_weights = {
+        "latest_value": 0.0,
+        "cagr": POTENTIAL_WEIGHTS["cagr"],
+        "growth_consistency": POTENTIAL_WEIGHTS["growth_consistency"],
+        "completeness": POTENTIAL_WEIGHTS["completeness"],
+    }
+    removed_completeness_scores = calculate_potential(
+        panel, weights=removed_completeness_weights
+    )
+    removed_cagr_scores = calculate_potential(panel, weights=removed_cagr_weights)
+    removed_value_scores = calculate_potential(panel, weights=removed_value_weights)
 
     scenarios = {
         "baseline": baseline_scores,
         "tahun_terakhir_hilang": missing_scores,
         "satu_nilai_naik_100_persen": doubled_scores,
-        "indikator_dihapus": removed_scores,
+        "kelengkapan_dihapus": removed_completeness_scores,
+        "cagr_dihapus": removed_cagr_scores,
+        "nilai_ekspor_dihapus": removed_value_scores,
     }
     comparison_rows: list[dict[str, object]] = []
     summary_rows: list[dict[str, object]] = []

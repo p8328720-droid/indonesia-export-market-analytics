@@ -12,6 +12,8 @@ def test_sensitivity_scenarios_produce_all_cases(tmp_path: Path) -> None:
         "baseline",
         "tahun_terakhir_hilang",
         "satu_nilai_naik_100_persen",
-        "indikator_dihapus",
+        "kelengkapan_dihapus",
+        "cagr_dihapus",
+        "nilai_ekspor_dihapus",
     }
-    assert len(comparison) == 40
+    assert len(comparison) == 60

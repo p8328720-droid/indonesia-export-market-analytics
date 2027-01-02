@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+from src.ai.chatbot import answer_question
 
 st.set_page_config(page_title="Indonesia Export Market Analytics", layout="wide")
 
@@ -49,14 +50,22 @@ if selected_partner != "Semua":
 if selected_products:
     filtered = filtered[filtered["product"].isin(selected_products)]
 
-valid = panel[panel["quality_status"] == "valid"]
-missing = panel[panel["quality_status"] == "missing"]
+valid = panel[
+    (panel["quality_status"] == "valid")
+    & (panel["partner"].eq(selected_partner) if selected_partner != "Semua" else True)
+    & (panel["product"].isin(selected_products) if selected_products else True)
+]
+missing = panel[
+    (panel["quality_status"] == "missing")
+    & (panel["partner"].eq(selected_partner) if selected_partner != "Semua" else True)
+    & (panel["product"].isin(selected_products) if selected_products else True)
+]
 
 col1, col2, col3, col4 = st.columns(4)
 col1.metric("Baris valid", f"{len(valid):,}")
 col2.metric("Baris missing", f"{len(missing):,}")
 col3.metric("HS4 tersedia", valid["hs_code"].nunique())
-col4.metric("Nilai perdagangan valid", f"USD {valid['trade_value'].sum():,.0f}")
+col4.metric("Nilai valid sesuai filter", f"USD {valid['trade_value'].sum():,.0f}")
 
 st.subheader("Ringkasan kinerja perdagangan")
 if filtered.empty:
@@ -71,11 +80,28 @@ else:
         summary.pivot(index="year", columns="partner", values="Nilai perdagangan")
     )
 
+flow_comparison = (
+    valid.groupby(["year", "trade_flow"], as_index=False)["trade_value"]
+    .sum()
+)
+if not flow_comparison.empty:
+    st.subheader("Perbandingan ekspor dan impor")
+    st.line_chart(
+        flow_comparison.pivot(
+            index="year", columns="trade_flow", values="trade_value"
+        )
+    )
+
 st.subheader("Tren ekspor per produk dan negara")
 trend = filtered.groupby(["year", "partner", "product"], as_index=False)[
     "trade_value"
 ].sum()
 if not trend.empty:
+    st.line_chart(
+        trend.pivot(
+            index="year", columns=["partner", "product"], values="trade_value"
+        )
+    )
     st.dataframe(trend, use_container_width=True)
 
 st.subheader("Analisis potensi ekspor")
@@ -119,3 +145,18 @@ for _, row in recommendations.head(5).iterrows():
 
 st.subheader("Uji konsistensi")
 st.dataframe(scenario_summary, use_container_width=True)
+
+st.subheader("Asisten analisis")
+if "chat_history" not in st.session_state:
+    st.session_state.chat_history = []
+
+question = st.chat_input("Tanyakan skor, peringkat, atau alasan rekomendasi")
+if question:
+    answer = answer_question(question, recommendations)
+    st.session_state.chat_history.append((question, answer))
+
+for old_question, old_answer in st.session_state.chat_history:
+    with st.chat_message("user"):
+        st.write(old_question)
+    with st.chat_message("assistant"):
+        st.write(old_answer)

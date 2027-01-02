@@ -2,4 +2,6 @@ scenario,top10_overlap,changed_rank_count,new_recommendations,removed_recommenda
 baseline,10,0,,
 tahun_terakhir_hilang,9,6,India|0306,China|1513
 satu_nilai_naik_100_persen,10,0,,
-indikator_dihapus,9,5,India|0304,China|1513
+kelengkapan_dihapus,9,5,India|0304,China|1513
+cagr_dihapus,9,7,United States|1511,China|1605
+nilai_ekspor_dihapus,4,10,China|0306|India|0304|India|0901|South Korea|0306|United States|1404|United States|1513,China|1511|China|2701|India|1511|India|2701|Japan|2701|South Korea|2701
